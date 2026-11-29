@@ -1,0 +1,19 @@
+{
+  "name": "떴다떴다 종이비행기",
+  "short_name": "종이비행기",
+  "description": "바람을 타고 장애물을 피해 종이비행기를 멀리 날리는 캐주얼 게임",
+  "lang": "ko",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#bfe6f5",
+  "theme_color": "#bfe6f5",
+  "categories": ["games"],
+  "icons": [
+    { "src": "app_icon/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "app_icon/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "app_icon/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
