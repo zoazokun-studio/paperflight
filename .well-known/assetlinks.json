@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "studio.zoazokun.game.paperflight",
+        "sha256_cert_fingerprints": ["55:12:BA:8F:04:A8:DA:B8:43:C5:38:A8:C5:04:A0:1C:60:8F:A9:AD:61:9D:7A:B0:6C:DF:AE:49:A1:BD:14:5D"]
+      }
+    }]
