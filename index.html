@@ -91,6 +91,15 @@ canvas#c{display:block;width:100%;height:100%;position:fixed;inset:0}
 .card.arcade .shead{background:#1d2340}
 /* v1.64 대표 「기록 코드 먼저 만들어」: 주소 바뀌어도·폰 바꿔도 기록 옮기기 */
 .mvbtns{display:flex;flex-direction:column;gap:6px}.card .setrow .mvbtns button.small{width:150px}
+/* v1.66 대표 「포스터 누르면 창이 뜨고 거기서 고를 수 있게」 */
+#mapSel{position:fixed;inset:0;z-index:90;background:rgba(20,18,30,.6);display:flex;align-items:center;justify-content:center;padding:12px}#mapSel[hidden]{display:none}
+#mapSel .msel{width:min(94vw,520px);max-height:88vh;overflow:auto}#mapSel .msel>b{display:block;font-family:var(--display);font-size:22px;margin-bottom:8px}
+#mapSel .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+#mapSel .mg{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:3px solid #16205a;padding:0;margin:0;background:#9ed8f7;box-shadow:0 3px 0 #16205a;animation:none}
+#mapSel .mg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#mapSel .mg span{position:absolute;left:0;right:0;bottom:0;padding:3px 6px;font-size:12px;color:#fff;text-align:left;background:linear-gradient(transparent,rgba(14,22,70,.85));font-family:var(--display)}
+#mapSel .mg.on{border-color:#ffb300;box-shadow:0 0 0 3px #ffd84a,0 3px 0 #16205a}
+#mapSel .mg.lk img{filter:grayscale(1) brightness(.55)}#mapSel .mg.lk::after{content:'🔒';position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:28px}
 #mvBox{position:fixed;inset:0;z-index:90;background:rgba(20,18,30,.6);display:flex;align-items:center;justify-content:center;padding:16px}
 #mvBox[hidden]{display:none}#mvBox .mvcard{background:#fff;border:3px solid var(--nv,#2c2a33);border-radius:18px;padding:16px;width:min(92vw,420px);box-shadow:0 4px 0 var(--nv,#2c2a33)}
 #mvBox b{display:block;font-family:var(--display);font-size:22px;margin-bottom:6px}#mvBox p{font-size:14px;line-height:1.5;margin:0 0 8px;white-space:pre-line}
@@ -245,6 +254,13 @@ h2.sec{font-size:18px;margin:2px 0 0}
 #menu .mmap em{position:absolute;z-index:1;top:8px;left:8px;font-style:normal;font-family:var(--display);font-size:15px;color:#16205a;background:#ffd84a;border:3px solid #16205a;border-radius:10px;padding:0 8px;box-shadow:0 3px 0 #16205a}
 #menu .mmap em b{font-weight:400;font-family:inherit;font-size:inherit}
 #menu .mmap strong{position:absolute;z-index:1;left:12px;bottom:22px;font-family:var(--display);font-weight:400;font-size:26px;color:#fff;text-shadow:0 3px 0 #16205a,0 0 6px rgba(14,22,70,.6)}
+/* v1.66 대표 「맵 여러 개 보여주고 넘기거나 터치해서 고르게, 안 열린 맵은 잠금 표시」 */
+#menu .mmap{touch-action:pan-y}#menu .mmap .mar{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:38px;height:38px;padding:0;margin:0;border-radius:50%;border:3px solid #16205a;background:#fff;color:#16205a;font-size:16px;line-height:1;box-shadow:0 3px 0 #16205a;animation:none}
+#menu .mmap .mar.l{left:6px}#menu .mmap .mar.r{right:6px}#menu .mmap .mar:disabled{opacity:.35}
+#menu .mmap.lock img{filter:grayscale(1) brightness(.55)}
+#menu .mmap #mLock{position:absolute;z-index:2;left:50%;top:42%;transform:translate(-50%,-50%);font-style:normal;font-size:44px;filter:drop-shadow(0 3px 0 #16205a)}
+#menu .mmap .mdots{position:absolute;z-index:2;right:10px;bottom:8px;display:flex;gap:3px}
+#menu .mmap .mdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45)}#menu .mmap .mdots i.on{background:#ffd84a}#menu .mmap .mdots i.lk{background:rgba(0,0,0,.35)}
 #menu .mmap small{position:absolute;z-index:1;left:13px;bottom:6px;font-size:12px;color:#dfe7ff}
 #menu .next,#menu .mbox{background:rgba(255,255,255,.95);border:3px solid #16205a;border-radius:16px;box-shadow:0 4px 0 #16205a;color:var(--ink)}
 #menu .mbox{background:#f1edff}
@@ -355,7 +371,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
   </div>
   <div class="card">
     <h1 class="logo" aria-label="떴다떴다 종이비행기"><span>떴다떴다</span><img src="sprites/01.png" alt="">비행기</h1>
-    <div class="mmap"><img id="mMapImg" alt=""><em>STAGE <b id="mStage">1</b></em><strong id="mMapName">놀이터</strong><small>내 최고 스테이지</small></div>
+    <div class="mmap" id="mMap"><img id="mMapImg" alt=""><em>STAGE <b id="mStage">1</b></em><strong id="mMapName">놀이터</strong><small id="mMapSub">내 최고 스테이지</small><i id="mLock" hidden>🔒</i><button id="mPrev" class="mar l" type="button" aria-label="이전 맵">◀</button><button id="mNext" class="mar r" type="button" aria-label="다음 맵">▶</button><span id="mDots" class="mdots"></span></div>
     <div class="next" id="mShop"></div>
     <div class="mbox" id="mMis"></div>
     <button id="bPlay" type="button"><img src="sprites/01.png" alt=""><span>출발!<small>STAGE 1부터</small></span></button>
@@ -376,7 +392,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
       <li>동전으로 <b>새 비행기</b>를 사요</li>
     </ul></details>
     <p class="hintc" id="mAvg"></p>
-    <p class="hintc">v1.65 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
+    <p class="hintc">v1.66 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
   </div>
 </div>
 
@@ -414,6 +430,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
   </div>
 </div>
 
+<div id="mapSel" hidden><div class="card msel"><b>🗺 맵 고르기</b><div id="mapGrid" class="mgrid"></div><button id="mapSelX" class="ghost" type="button">닫기</button></div></div>
 <div id="mvBox" hidden><div class="card mvcard"><b id="mvTit">내 기록 코드</b><p id="mvMsg"></p><textarea id="mvTxt" spellcheck="false" autocomplete="off"></textarea><div class="mvrow"><button id="mvOk" type="button">확인</button><button id="mvNo" class="ghost" type="button">닫기</button></div></div></div>
 <div class="screen sb" id="chars" hidden>
   <div class="card">
@@ -2764,19 +2781,44 @@ function hud(t){if(t-lastHud<80)return;lastHud=t;const s=P.stage;
 // ---------- 화면 ----------
 const PLAY_UI=['hud','boost','dashInfo','altWrap','combo'];
 function show(id){['menu','hangar','over','chars','guide','settings'].forEach(k=>$(k).hidden=k!==id);PLAY_UI.forEach(k=>$(k).hidden=id!==null);if(id!==null)$('hint').hidden=true;window.devSync&&devSync();}
+/* v1.66 맵 고르기: 연 맵은 골라서 출발(2단계부터는 지금처럼 코인 50×(단계-1)), 안 연 맵은 잠금 */
+let pickN=1;
+function mapPick(n){const N=STAGES.length,top=Math.max(1,save.maxSt||1);pickN=Math.max(1,Math.min(N,n));const st=STAGES[pickN-1],lk=pickN>top;
+  $('mMapImg').src=st.card||'';$('mStage').textContent=pickN;$('mMapName').textContent=lk?'???':st.name;$('mMap').classList.toggle('lock',lk);$('mLock').hidden=!lk;
+  $('mMapSub').textContent=lk?'STAGE '+(pickN-1)+' 통과하면 열려요':(pickN===top?'내 최고 스테이지':'연 맵 · '+top+'개 중 '+pickN);
+  $('mPrev').disabled=pickN<=1;$('mNext').disabled=pickN>=N;
+  const d=$('mDots');d.innerHTML='';for(let i=1;i<=N;i++){const e=document.createElement('i');if(i===pickN)e.className='on';else if(i>top)e.className='lk';d.append(e);}
+  const b=$('bPlay'),sm=b.querySelector('small'),cost=pickN>1?contCost(pickN):0;
+  if(lk){b.disabled=true;sm.textContent='🔒 아직 안 열린 맵';}
+  else if(cost){b.disabled=save.coins<cost;sm.textContent='STAGE '+pickN+'부터 · '+(b.disabled?'🪙 '+(cost-save.coins)+' 부족':cost+' 🪙');}
+  else{b.disabled=false;sm.textContent='STAGE 1부터';}
+  if(!lk){save.pickSt=pickN;store();}}
+function mapSelOpen(){const g=$('mapGrid'),top=Math.max(1,save.maxSt||1);g.innerHTML='';
+  STAGES.forEach((st,i)=>{const n=i+1,lk=n>top,b=document.createElement('button');b.type='button';b.className='mg'+(lk?' lk':'')+(n===pickN?' on':'');
+    const im=new Image();im.src=st.card||'';im.alt='';const sp=document.createElement('span');sp.textContent=n+'. '+(lk?'???':st.name);b.append(im,sp);
+    b.onclick=()=>{audioInit();SFX.ui();if(lk){popup('STAGE '+(n-1)+' 통과하면 열려요');return;}mapPick(n);$('mapSel').hidden=true;};g.append(b);});
+  $('mapSel').hidden=false;}
+function mapGo(){const cost=pickN>1?contCost(pickN):0;if(pickN>Math.max(1,save.maxSt||1)||save.coins<cost)return;if(cost){save.coins-=cost;store();}start(pickN-1);}
 function contBtn(b){const n=save.maxSt,cost=contCost(n);if(n<2){b.hidden=true;return;}b.hidden=false;
   b.textContent='STAGE '+n+'부터 · '+cost+' 🪙';b.disabled=save.coins<cost;if(b.disabled)b.textContent='STAGE '+n+'부터 · 🪙 '+(cost-save.coins)+' 부족';}
 function setTxt(){$('bInv').textContent=save.invY?'↕ 반대':'↕ 그대로';$('bSnd').textContent=save.snd?'소리 켬':'소리 끔';$('bSens').textContent='감도 '+SENSN[save.sens];$('bGfx').textContent=save.gfx?'그래픽 가볍게':'그래픽 보통';$('bTilt').textContent=save.tilt===false?'기울기 끔':'기울기 켬';
   $('mInvTxt').textContent=save.invY?'(위아래 반대 · 조종간처럼)':'(위로 끌면 위로 · 손가락 방향 그대로)';$('bChar').textContent='캐릭터 · '+CHARS[save.ch].name.split(' ').pop();}
 /* v1.14 첫 화면 기록 칸 숫자 잘림: 1만 넘으면 3.6만처럼 */
 const fmtN=n=>n>=10000?(Math.floor(n/1000)/10)+'만':String(n);
-function menu(){state='menu';reset(0,false);{const a=attendance();if(a)setTimeout(()=>popup('출석 '+a.day+'일째 ★'+a.rw+'!'),300);}$('mStars').textContent=save.stars;missionsFill();$('mAvg').textContent=runAvg();$('mBest').textContent=fmtN(save.best)+'m';$('mCoins').textContent=fmtN(save.coins);$('mStage').textContent=save.maxSt;{const st=STAGES[Math.max(1,Math.min(STAGES.length,save.maxSt))-1];$('mMapImg').src=st.card;$('mMapName').textContent=st.name;}['mBest','mCoins','mStars','mStage'].forEach(k=>{const e=$(k);if(e){const n=e.textContent.length;e.style.fontSize=n>=5?'16px':n>=4?'19px':'';}}); /* v1.25 폰에서 4~5자리(3725m) 잘림 → 글자 줄임 */
-  $('mCraft').textContent=CRAFTS[save.sel].name;fillShop('mShop');contBtn($('bCont'));setTxt();show('menu');}
+function menu(){state='menu';reset(0,false);{const a=attendance();if(a)setTimeout(()=>popup('출석 '+a.day+'일째 ★'+a.rw+'!'),300);}$('mStars').textContent=save.stars;missionsFill();$('mAvg').textContent=runAvg();$('mBest').textContent=fmtN(save.best)+'m';$('mCoins').textContent=fmtN(save.coins);$('mStage').textContent=save.maxSt;{let n=Math.min(save.pickSt||1,Math.max(1,save.maxSt||1));if(n>1&&save.coins<contCost(n))n=1;mapPick(n);} /* 코인 모자라면 1단계로(출발 버튼이 꺼져 있지 않게) */['mBest','mCoins','mStars','mStage'].forEach(k=>{const e=$(k);if(e){const n=e.textContent.length;e.style.fontSize=n>=5?'16px':n>=4?'19px':'';}}); /* v1.25 폰에서 4~5자리(3725m) 잘림 → 글자 줄임 */
+  $('mCraft').textContent=CRAFTS[save.sel].name;fillShop('mShop');$('bCont').hidden=true;setTxt();show('menu');}
 // 다음 비행기: 동전 진행 막대 + 모이면 바로 사기
 function nextCraft(){const i=CRAFTS.findIndex((c,k)=>c.ready&&!save.owned.includes(k));return i<0?null:i;}
 function iconEl(i,noImg){const c=CRAFTS[i];if(c.icon&&!noImg){const im=new Image();im.alt=c.name;im.decoding='async';im.onerror=()=>{if(im.parentNode)im.replaceWith(iconEl(i,true));};im.src=c.icon;return im;}
   const pc=document.createElement('canvas');pc.width=128;pc.height=128;const px=pc.getContext('2d');px.scale(2,2);px.translate(0,12);icon(px,i);return pc;}
 let hangarRet=null;
+/* v1.66 대표 「죽었을 때 다음 비행기 말고 현재 타고 있는 비행기를 보여줘」: 게임오버 카드 = 이번에 탄 비행기(누르면 창고) */
+function fillCur(id){const box=$(id),k=save.sel,c=CRAFTS[k];box.innerHTML='';box.style.cursor='pointer';
+  box.onclick=()=>{audioInit();SFX.ui();hangarRet='over';hangarOpen();};
+  const info=document.createElement('div');info.className='info';info.innerHTML='<span class="lbl"></span><b></b><span class="txt"></span>';
+  info.querySelector('.lbl').textContent='이번에 탄 비행기 · 창고 ›';info.querySelector('b').textContent=c.name;
+  const ni=nextCraft();info.querySelector('.txt').textContent=ni===null?'비행기를 다 모았어요! 🎉':(save.coins>=CRAFTS[ni].cost?'다음 비행기 「'+CRAFTS[ni].name+'」 지금 살 수 있어요!':'다음 비행기까지 🪙 '+(CRAFTS[ni].cost-save.coins)+'개');
+  box.append(iconEl(k),info);}
 function fillShop(id,msg){const box=$(id),i=nextCraft();box.innerHTML='';
   /* v1.26 대표 「게임오버 때 비행기 사진 누르면 비행기 창고로」: 카드(사기 버튼 빼고)를 누르면 상점, 돌아가기는 원래 화면으로 */
   box.style.cursor='pointer';box.onclick=e=>{if(e.target.closest('button'))return;audioInit();SFX.ui();hangarRet=state==='over'?'over':null;hangarOpen();};
@@ -2792,7 +2834,7 @@ function fillShop(id,msg){const box=$(id),i=nextCraft();box.innerHTML='';
   if(ok){const b=document.createElement('button');b.type='button';b.className='gold buy';b.textContent='사기';
     b.onclick=()=>{if(save.coins<c.cost)return;save.coins-=c.cost;save.owned.push(i);save.sel=i;store();SFX.stage();
       if(model)scene.remove(model);model=makeModel(save.sel);scene.add(model);P.cheer=1.5;
-      $('mCoins').textContent=fmtN(save.coins);$('mCraft').textContent=c.name;contBtn($('bCont'));contBtn($('bCont2'));fillShop(id,'「'+c.name+'」 장착! ✈');};
+      $('mCoins').textContent=fmtN(save.coins);$('mCraft').textContent=c.name;if(state==='menu')mapPick(pickN);contBtn($('bCont2'));fillShop(id,'「'+c.name+'」 장착! ✈');};
     box.append(b);}}
 function start(s0){audioInit();reset(s0,true);P.t0=performance.now();runStartSt=s0+1;state='play';drag=null;tapOK=false;show(null);P.sk=skOf(save.sel);P.fN=P.sk.fn||0;P.dN=P.sk.d||0;P.fT=0;P.dT=0;skUI='';$('skfx').className='';P.boost=P.fN?'ready':'none';P.skCd=0;P.dashT=0;P.skUsed=0;P.skShown=0;P.combo=0;P.comboT=0;P.comboMax=0;P.magT=0;$('combo').hidden=true;P.skG=(P.fN||P.dN)&&((save.skSeen||{})[save.sel]||0)<1?0:-1;updSkillUI(); // v0.29: 대표님 "부스터는 10번째 비행기부터"
   $('hint').hidden=true;P.tut=save.tutDone?3:0;P.tutT=1.6;{const ni=nextCraft();P.buyTold=ni===null||save.coins>=CRAFTS[ni].cost;}
@@ -2820,7 +2862,7 @@ function end(){if(state!=='crash')return;state='over';
   $('oRec').hidden=!rec;$('oTitle').textContent=rec?'최고 기록!':(dist>save.best*.85?'아깝다!':'쾅!');
   const left=stStart(P.stage+1)-dist,nx=CRAFTS.find((c,i)=>!save.owned.includes(i));
   $('oNext').textContent='다음 스테이지까지 '+left+'m'+(P.comboMax>=5?' · 최고 콤보 '+P.comboMax:'');
-  {const g=$('oGap'),gap=save.best-dist;g.hidden=rec||!(save.best>0);if(!g.hidden)g.textContent=gap<=150?'최고 기록까지 딱 '+gap+'m! 조금만 더!':'최고 기록까지 '+gap+'m';} /* v0.97 대표 선택 「아깝다 화면 + 바로 한 판 더」 */fillShop('oShop');contBtn($('bCont2'));
+  {const g=$('oGap'),gap=save.best-dist;g.hidden=rec||!(save.best>0);if(!g.hidden)g.textContent=gap<=150?'최고 기록까지 딱 '+gap+'m! 조금만 더!':'최고 기록까지 '+gap+'m';} /* v0.97 대표 선택 「아깝다 화면 + 바로 한 판 더」 */fillCur('oShop');contBtn($('bCont2'));
   setTimeout(()=>{if(state==='over')show('over')},250);}
 function icon(ctx,i){if(i>7)i=OI[CRAFTS[i].kind];else if(i>3)i=0;ctx.save();ctx.translate(32,20);ctx.lineJoin='round';ctx.lineWidth=2;ctx.strokeStyle='#2c2a33';
   const P2=(pts,f)=>{ctx.fillStyle=f;ctx.beginPath();pts.forEach((p,k)=>k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();ctx.stroke();};
@@ -2884,9 +2926,9 @@ function hangarOpen(){$('acd').hidden=true;state='hangar';$('gCoins').textConten
   show('hangar');}
 /* v1.19 대표 「다른 비행기들 조종해볼 수 있게, 나도 테스트해야지(스킬 같은 거)」: 시험 버튼 줄에 「모든 비행기 타 보기」 — 켜면 격납고에서 아직 안 산 비행기도 「타기」 가능(코인·구매 기록은 그대로, 끄면 원래대로). 출시 전 시험 버튼과 함께 삭제 */
 let DEV_ALLP=false;if(!DEV_ALLP&&!save.owned.includes(save.sel))save.sel=0;
-$('bPlay').onclick=()=>start(0);
+$('bPlay').onclick=()=>{audioInit();mapGo();};$('mPrev').onclick=e=>{e.stopPropagation();audioInit();SFX.ui();mapPick(pickN-1);};$('mNext').onclick=e=>{e.stopPropagation();audioInit();SFX.ui();mapPick(pickN+1);};{let sx=null;const m=$('mMap');m.style.cursor='pointer';m.addEventListener('pointerdown',e=>{sx=e.clientX;});m.addEventListener('pointerup',e=>{if(sx===null||e.target.closest('.mar'))return;const dx=e.clientX-sx;sx=null;audioInit();SFX.ui();if(Math.abs(dx)>30)mapPick(pickN+(dx<0?1:-1));else mapSelOpen();});}$('mapSelX').onclick=()=>{SFX.ui();$('mapSel').hidden=true;};$('mapSel').onclick=e=>{if(e.target.id==='mapSel')$('mapSel').hidden=true;};
 $('bAgain').onclick=()=>start(0);addEventListener('keydown',e=>{if(state==='over'&&(e.code==='Enter'||e.code==='Space')){e.preventDefault();start(0);}});$('bCont').onclick=startCont;$('bCont2').onclick=startCont;
-$('bMenu').onclick=menu;$('bHangar').onclick=()=>{audioInit();SFX.ui();hangarOpen();};$('bBack').onclick=()=>{if(hangarRet==='over'){hangarRet=null;state='over';fillShop('oShop');show('over');}else menu();};$('bGuide').onclick=()=>{audioInit();SFX.ui();guideOpen();};$('bGBack').onclick=menu;
+$('bMenu').onclick=menu;$('bHangar').onclick=()=>{audioInit();SFX.ui();hangarOpen();};$('bBack').onclick=()=>{if(hangarRet==='over'){hangarRet=null;state='over';fillCur('oShop');show('over');}else menu();};$('bGuide').onclick=()=>{audioInit();SFX.ui();guideOpen();};$('bGBack').onclick=menu;
 /* v1.24 기술 버튼 위치: save.btnPos={b:[x,y],d:[x,y]}(화면 비율, 버튼 가운데). 없으면 기본(부스터 오른쪽 아래·대시 왼쪽 아래) */
 function applyBtnPos(){const P2=save.btnPos,b=$('boost'),d=$('dashInfo');
   for(const [el,k] of [[b,'b'],[d,'d']]){if(P2&&P2[k]){el.style.left=(P2[k][0]*100)+'%';el.style.top=(P2[k][1]*100)+'%';el.style.right='auto';el.style.bottom='auto';el.style.translate='-50% -50%';}
