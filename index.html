@@ -395,7 +395,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
       <li>동전으로 <b>새 비행기</b>를 사요</li>
     </ul></details>
     <p class="hintc" id="mAvg"></p>
-    <p class="hintc">v1.70 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
+    <p class="hintc">v1.71 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
   </div>
 </div>
 
@@ -604,7 +604,7 @@ const STAGES=[
  {name:'전통시장',len:4200,zz:1,blk:[['art/kr_house','art/kr_house_s',9.5,0x8f3f2e],['art/kr_villa','art/kr_villa_s',9.5,0x8f3f2e]],      sub:'좁은 시장길! 리어카와 김 조심',   sky:0xa9d8f2,side:0x7a6a58,lane:0x7a6a58,light:.95,far:'art/far_market',pool:['cart','haggle','bend','hanging','steam','clothbike','zig','cart','hanging','haggle','bend','steam','clothbike','pigeonup'],easy:['haggle','cart'],deco:'market',xl:4.5},
  {name:'좁은 골목길',len:3700,   sub:'더 좁은 골목! 꺾고 또 꺾어요',   sky:0xb3c2cc,side:0x8a8078,lane:0x8a8078,light:.9,  pool:['bend','bend','kidsrun','alleycar','steps','bend','clothes','pigeonup','badminton','sparrowdrop','wall','bend','alleycar','badminton'],fork:1,easy:['pigeonup','kidsrun'],deco:'alley2',xl:3.5},
  {name:'도쿄',len:4500,zones:6,zseq:[[0,400],[1,350],[2,450],[0,300],[3,450],[5,400],[2,350],[4,450],[1,300],[5,400],[3,350],[4,300]],znames:['🏮 아사쿠사 · 향 연기 조심!','⛩ 신사 앞 · 도리이 사이로 쏙','🏮 마쓰리 골목 · 왓쇼이!','⚡ 아키하바라 · 네온 간판 조심','🚦 시부야 · 스크램블 교차로','🌃 가부키초 · 네온 골목 조심'] /* v1.68 대표 「일본=도쿄, 지역별로 길면서 보는 재미」 「5000은 너무 길지 않아?」→4500m, 900m씩 5구간 */,
-   sub:'아사쿠사에서 시부야까지! 연기·행렬 조심',sky:0xb9e0f5,far:'art/jp_far',farY:4,side:0x7a7068,lane:0x7a7068,light:1,deco:'tokyo',zxl:[7,7,7,4.5,4.5,5],zfork:[0,0,0,1,1,1],blk:[['art/jp_akiba','art/jp_shibuya',12,0x5c6470,.5],['art/jp_shibuya','art/jp_akiba',12,0x5c6470,.5],['art/jp_kabuki','art/jp_akiba',12,0x5c6470,.5]] /* v1.68 대표 「아키하바라·시부야는 골목골목 화살표 골목」 */,
+   sub:'아사쿠사에서 시부야까지! 연기·행렬 조심',wgap:[95,125],wr:1.25,sky:0xb9e0f5,far:'art/jp_far',farY:4,side:0x7a7068,lane:0x7a7068,light:1,deco:'tokyo',zxl:[7,7,7,4.5,4.5,5],zfork:[0,0,0,1,1,1],blk:[['art/jp_akiba','art/jp_shibuya',12,0x5c6470,.5],['art/jp_shibuya','art/jp_akiba',12,0x5c6470,.5],['art/jp_kabuki','art/jp_akiba',12,0x5c6470,.5]] /* v1.68 대표 「아키하바라·시부야는 골목골목 화살표 골목」 */,
    zpool:{0:['jokoro','kimono','jplantern','jpgrandpa','maneki','ramen','kimono','jokoro','jplantern'],1:['torii','kimono','jpgrandpa','jokoro','maneki','torii','jplantern','kimono'],2:['mikoshi','chochin','yatai','ramen','chochin','mikoshi','yatai','jpgrandpa','jplantern'],3:['jpbike','vend','neon','maneki','jpbike','neon','vend','chochin'],4:['scramble','hachiko','jppoles','jpbike','scramble','neon','vend','scramble'],5:['neon','scramble','jpbike','vend','neon','jpgrandpa','scramble','chochin']},zd:[.9,.88,.82,.8,.78,.8],
    pool:['jokoro','kimono','jplantern','torii','mikoshi','chochin','yatai','jpbike','vend','neon','scramble','hachiko'],easy:['kimono','maneki','jplantern']},
  // v0.50: 대표님 "2·3·4번이 다 같은 동네, 골목에 정글짐이 왜 나와" → 3번은 좁고 꺾이는 골목(놀이기구 없음), 4번은 밤 지붕 위
@@ -1631,7 +1631,7 @@ function decoGS(g,z0,mid){mesh(BOX,0x9a8a78,0,.01,mid,18.4,.02,CH,g);
 const FORKS=[],FK_LEN=60,FK_DW=1.1;
 /* 골목 맵(fork:1 = 좁은 골목길·퇴근길)만: 골목 꾸밈을 만들 때 다음 구간에 갈림길을 미리 정해 둠 */
 function planFork(z0){const s=stageOf(z0+1),S=STG(s);const last=FORKS.length?FORKS[FORKS.length-1].fz:-1e9;
-  {const late=z0-stStart(s)>1200;if((S.fork||(S.zfork&&S.zfork[jpZ(z0+1)]&&S.zfork[jpZ(z0+CH+5)]&&S.zfork[jpZ(z0+CH+30+FK_LEN+20)]))&&z0-stStart(s)>350&&stStart(s)+stLen(s)-z0>260&&z0-last>(late?170:260)&&z0>runZ0+300&&Math.random()<(late?.75:.45))FORKS.push({fz:z0+CH+30,s:Math.random()<.5?-1:1,done:false});}}
+  {const late=z0-stStart(s)>1200,GZ=S.zseq?jpGateZ(z0+CH+30-40):null;if((S.fork||(S.zfork&&S.zfork[jpZ(z0+1)]&&S.zfork[jpZ(z0+CH+5)]&&S.zfork[jpZ(z0+CH+30+FK_LEN+20)]&&!(GZ!==null&&GZ<z0+CH+30+FK_LEN+30)))&&z0-stStart(s)>350&&stStart(s)+stLen(s)-z0>260&&z0-last>(late?170:260)&&z0>runZ0+300&&Math.random()<(late?.75:.45))FORKS.push({fz:z0+CH+30,s:Math.random()<.5?-1:1,done:false});}}
 function baseXW(z){const S=STG(stageOf(z));return S.zxl?S.zxl[jpZ(z)]:(S.xl||XL);} /* v1.68 도쿄는 구간마다 폭(아키하바라·시부야는 골목) */
 function forkW(z){const b=baseXW(z);for(const f of FORKS){const W2=FK_DW+2*b;if(z>=f.fz-24&&z<=f.fz+FK_LEN+2)return W2;if(z>f.fz+FK_LEN+2&&z<f.fz+FK_LEN+16)return W2+(b-W2)*(z-f.fz-FK_LEN-2)/14;}return b;}
 function XW(z){return FORKS.length?forkW(z):baseXW(z);} // 맵마다 날 수 있는 좌우 폭(골목은 좁게)
@@ -1923,7 +1923,7 @@ function decoHangang(g,z0,mid){const zn=hgZone(z0);
     for(let z=z0+rnd(1,4);z<z0+CH;z+=rnd(4,7))paper(g,'art/hg_cheer',2.1,(Math.random()<.5?L*rnd(5.2,6):R*rnd(5.2,6)),0,z,{L:3,th:.3,flip:Math.random()<.5});
     if(Math.random()<.6)paper(g,'art/hg_water',2.4,L*rnd(6.4,7.2),0,z0+rnd(8,CH-8),{L:3,th:.6,ry:L*.5});}}
 // v0.70 대표 "남산 보이게, 산이랑 멀리 보이는 도시 느낌": 맵 맨 뒤 파노라마(카메라 따라 늘 멀리 보임, 안개 영향 없음)
-let DEV_AT=0,DEV_ONLY=null;
+let DEV_AT=0,DEV_ONLY=null,DEV_NW=false;
 
 const FAR={};function farUpd(S,dt){const n=S.far&&ASZ[S.far]?S.far:null;
   if(n&&!FAR[n]){const m=new THREE.Mesh(ageo(n),new THREE.MeshBasicMaterial({map:amat(n,1).map,transparent:true,alphaTest:.05,fog:false,depthWrite:false,side:THREE.DoubleSide,opacity:0}));m.rotation.y=Math.PI;scene.add(m);FAR[n]=m;}
@@ -2014,6 +2014,8 @@ function decoGwang(g,z0,mid){mesh(BOX,0xc9bea6,0,.01,mid,18.4,.02,CH,g);for(let 
 // 대표 「5000은 너무 길지 않아?」→ 4500m. 「신사 앞 구조물」→ 도리이 터널. 「이런 골목(마쓰리)」→ 초롱·포장마차·미코시 행렬. 「일본어가 보이는 곳 군데군데」→ 간판·노렌·초롱 글씨가 있는 그림
 /* v1.68 대표 「한 장소만 너무 길어, 왔다 갔다 해도 다양하게, 너무 빨리 바뀌지도 너무 길지도 않게」「가부키초도」: 300~500m 조각으로 장소를 오감(zseq = [장소, 길이]) */
 const jpZ=z=>{const s=stageOf(z+1),S=STG(s),l=z-stStart(s);if(S.zseq){let a=0;for(const[k,n]of S.zseq){a+=n;if(l<a)return k;}return S.zseq[S.zseq.length-1][0];}return Math.max(0,Math.min((S.zones||4)-1,Math.floor(l/hgQ(s))));};
+/* v1.70 대표 「가부키초 입구 간판이 골목에서 나올 때 건물을 뚫어」: 문 앞뒤로 꺾인 골목·갈림길이 겹치지 않게 문 위치를 알려 줌 */
+const jpGateZ=z=>{const s=stageOf(z+1),S=STG(s);if(!S.zseq)return null;let a=0;for(const[k,n]of S.zseq){const g=stStart(s)+a+12;if(k===5&&g>z-20)return g;a+=n;}return null;};
 const jpSegStart=z=>{const s=stageOf(z+1),S=STG(s),l=z-stStart(s);if(!S.zseq)return false;let a=0;for(const[,n]of S.zseq){if(Math.abs(l-a)<1)return true;a+=n;}return false;};
 function jpPuffs(o,n,col,op){const m=new THREE.MeshBasicMaterial({color:col||0xd8dbe4,transparent:true,opacity:op||.42,depthWrite:false}),PF=[];for(let i=0;i<n;i++){const mm=new THREE.Mesh(SPH,m);o.m.add(mm);PF.push({m:mm,ph:i/n,ox:rnd(-.6,.6),oz:rnd(-.6,.6)});}return PF;}
 function jpDizzy(sx,sy,z,r){if(state==='play'&&Math.abs(P.z-z)<2.3&&Math.abs(P.x-sx)<(r||2.4)&&P.y>sy&&P.y<sy+6.5){P.dizzy=2.6;popOnce('콜록! 향 연기에 어지러워요 @_@');SFX.warn();return true;}return false;}
@@ -2111,7 +2113,7 @@ function bJpPoles(z){const o=obs('전봇대'),n=2+(Math.random()<.5?1:0),xs=[];l
 // 건물 뒤 양옆으로 새 도쿄 먼 배경(스카이트리·도쿄타워·탑·벚꽃 파노라마)이 보이게 (v1.68 대표 「건물 말고 새 도쿄 먼 배경이 보였으면」)
 function jpSkyline(g,z0,sx,k){}
 // 가부키초 입구: 빨간 네온 「歌舞伎町一番街」 아치 문(가부키초 조각이 시작될 때마다). 아치 밑이나 위로
-function bJpKabuGate(z){const o=obs('가부키초 문'),E=baseXW(z)+1.3,GW=2*E/.957,GH=GW*ASZ['art/jp_kabugate'][1]/ASZ['art/jp_kabugate'][0],A=GH*(1-.47);
+function bJpKabuGate(z){const o=obs('가부키초 문'),E=baseXW(z)+.85, /* v1.70 대표 「양쪽 지지대도 짤리지 않게」: 기둥을 건물 벽(폭+1.55)보다 안쪽으로 */GW=2*E/.957,GH=GW*ASZ['art/jp_kabugate'][1]/ASZ['art/jp_kabugate'][0],A=GH*(1-.47);
   paper(o.m,'art/jp_kabugate',GH,0,0,z,{L:3,th:.4,shadow:false});o.stat=1;hb(o,0,(A+GH)/2,z,E,(GH-A)/2,.4,'가부키초 문');
   let warned=false;o.zMin=z-1;o.zMax=z+1;o.upd=()=>{if(state==='play'&&!warned&&z>P.z&&(z-P.z)/P.vz<1.6){warned=true;warn('🌃 가부키초! 문 밑이나 위로');}};} /* 옆 판은 종이 카드처럼 보여 뺌 → 맨 뒤 파노라마를 높여(farY) 낮은 지붕 위로 보이게 */
 function decoTokyo(g,z0,mid){const k=jpZ(z0+1),GC=[0xb9ab98,0xd8d0bf,0x6e6258,0x5c5f66,0x55585f,0x4e4a52][k];if(k===5&&jpSegStart(z0))bJpKabuGate(z0+12);mesh(BOX,GC,0,.01,mid,18.4,.02,CH,g);
@@ -2244,9 +2246,9 @@ function fogZone(z,L){const g=new THREE.Group();scene.add(g);const ps=[],fx=rnd(
   items.push(o);}
 function genWind(pz){
   while(windZ<pz+170){const d=windZ/1000,s=stageOf(windZ),first=windZ-runZ0<60;
-    const WY=STG(s).windy;let r=first?2:Math.max(.9,1.85-.35*d);const L=12+4*Math.min(s,3);if(WY&&!first)r=Math.max(r,1.5); // v0.73 대표 「한강 바람이 왜 이렇게 없어」 // v0.27: 대표님 "멀리 갈수록 바람 구역 크기 줄이자" → 줄어드는 속도 .22→.35, 최소 1.3→0.9
+    const WY=STG(s).windy;let r=first?2:Math.max(.9,1.85-.35*d);const L=12+4*Math.min(s,3);if(WY&&!first)r=Math.max(r,1.5);if(STG(s).wr&&!first)r=Math.max(r,STG(s).wr); // v0.73 대표 「한강 바람이 왜 이렇게 없어」 // v0.27: 대표님 "멀리 갈수록 바람 구역 크기 줄이자" → 줄어드는 속도 .22→.35, 최소 1.3→0.9
     windSpot(windZ,first?0:rnd(-5,5)*XW(windZ)/XL,first?5:rnd(2.6,5.6),r,L);if(first&&P)P.firstUpEnd=windZ+L;
-    const gap=WY?rnd(60,85):Math.min(210,105+30*d+rnd(-10,20));
+    const WG=STG(s).wgap,gap=WY?rnd(60,85):WG?rnd(WG[0],WG[1]):Math.min(210,105+30*d+rnd(-10,20)); /* v1.70 대표 「도쿄 바람이 너무 부족해」: 맵마다 바람 간격(wgap)·크기(wr) */
     if(windZ-runZ0>350&&d>.4&&Math.random()<Math.min(.5,.2+.1*s))sideWind(windZ+gap*.45,Math.random()<.5?1:-1,26,(1.4+.7*Math.min(s,4))*(XW(windZ)<6?.4:1)); // v0.62 대표님 "골목에서 옆바람 불면 통과가 안 돼?" → 좁은 골목에선 옆바람 40%로
     else if(windZ-runZ0>300&&(Math.random()<Math.min(.45,.25+.05*s)||windZ-fogLastZ>420)){fogZone(windZ+gap*.4,Math.min(30,18+3*s));fogLastZ=windZ;} // v0.22 수증기 · v1.60 대표 「구름을 전체 맵에」: 420m 넘게 구름이 없으면 꼭 하나
     windZ+=gap;}
@@ -2279,7 +2281,8 @@ function genAhead(pz){genWind(pz);
     if(jackZ>0&&genZ>=jackZ&&stLen(s)-(genZ-stStart(s))>120){bJackpot(genZ);genZ+=78;jackZ=-1;continue;} /* v0.90 대박 바람 */
     {const f=FORKS.find(q=>!q.done&&genZ>=q.fz-64);if(f){f.done=true;const n0=items.length;bFork(f.fz,f.s);prune(n0);fixWinds();genZ=f.fz+FK_LEN+22;continue;}} /* v1.31 미리 정해 둔 갈림길 */
     if(STG(s).pinch&&genZ>=pinchNext&&genZ-runZ0>=300&&stLen(s)-local>160){const L=bPinch(genZ);genZ+=L+22;pinchNext=genZ+rnd(300,450);continue;} /* v0.86 좁아졌다 넓어졌다 구간 */
-    const warm=!/[?&]nowarm/.test(location.search)&&genZ-runZ0<300; /* nowarm: 시험용(출시 전 삭제) */ // 판 시작: 150m 연습 구간 뒤 300m까지는 작은 장애물만, 넓게
+    if(S.zseq){const gz=jpGateZ(genZ);if(gz!==null&&genZ>gz-48&&genZ<gz+14){genZ=gz+14;continue;}} /* 가부키초 문 앞 48m~뒤 14m는 장애물·골목을 놓지 않음 */
+    const warm=!DEV_NW&&!/[?&]nowarm/.test(location.search)&&genZ-runZ0<300; /* nowarm: 시험용(출시 전 삭제) */ // 판 시작: 150m 연습 구간 뒤 300m까지는 작은 장애물만, 넓게
     const zi=S.zseq?jpZ(genZ):Math.min((S.zones||4)-1,Math.floor(local/hgQ(s))),zp=S.zpool&&S.zpool[zi],zf=S.fork||(S.zfork&&S.zfork[zi]),bk=(DEV_ONLY&&BUILD[DEV_ONLY])?DEV_ONLY:(!warm&&(zf||S.zz)&&local>1200&&Math.random()<(S.fork?.55:zf?.45:.4))?pick(['bend','zig','zig']):pick(warm?S.easy:(zp||S.pool)); /* v1.41 골목 맵 1200m 뒤엔 꺾인·지그재그 골목이 자주 */{const n0=items.length;BUILD[bk](genZ,f,s);prune(n0);fixWinds();}
     let sp=warm?36:Math.max(15,30-9*f-2.2*Math.min(s,5))*(S.zd?S.zd[zi]:(S.dens||1)); // v0.51: 맵마다 장애물 촘촘함(dens)
     const late=!warm&&s>=1&&local>1500?Math.min(.35,.07*s):0;if(late)sp=Math.max(13,sp*(1-late)); /* v0.84 대표 「2번 맵부터 1500m 지나면 살짝 어렵게, 3번은 더, 4번은 더」: 1500m 뒤 장애물 간격 7%·14%·21%… 좁힘(최대 35%) */
