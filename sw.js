@@ -2,7 +2,7 @@
    - 처음 켤 때 게임 화면·3D 엔진·묶음 그림(atlas)을 미리 담아 둠
    - 그 밖의 그림은 한 번 본 뒤 담아 두고, 다음부터는 인터넷 없이도 열림
    - CACHE 이름은 도구_출시용만들기.py 가 게임 버전으로 바꿔 넣음(버전이 바뀌면 옛 담음을 지움) */
-const CACHE = 'paperflight-1.66';
+const CACHE = 'paperflight-1.67';
 const CORE = [
  "./",
  "./index.html",

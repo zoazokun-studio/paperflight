@@ -126,6 +126,9 @@ canvas#c{display:block;width:100%;height:100%;position:fixed;inset:0}
 #dashInfo.used{background:#ddd;color:#888}
 .ac small .sk{display:block;margin-top:3px;color:#2f6f9e;font-weight:700}
 .ac{cursor:pointer}
+#gList .gchap{display:flex;align-items:center;gap:8px;width:100%;margin:8px 0 0;padding:10px 12px;border:3px solid var(--ink);border-radius:14px;background:#fff8e6;color:var(--ink);text-align:left;box-shadow:0 3px 0 var(--ink);animation:none;font-size:inherit;text-shadow:none;min-height:0;font-family:inherit}
+#gList .gchap b{flex:1;font-family:var(--display);font-weight:400;font-size:18px}.gchap small{font-size:12px;color:var(--mute)}.gchap i{font-style:normal;transition:transform .2s}
+.gsec:not(.on) .gbody{display:none}.gsec:not(.on) .gchap i{transform:rotate(-90deg)}.gbody{padding:2px 4px 6px}
 .gsec h3{font-family:var(--display);font-weight:400;font-size:18px;margin:14px 0 6px}.grow{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px dashed #d8d2c4}.gth{width:52px;height:52px;flex:none;border-radius:10px;background:#e8f4fb;display:flex;align-items:center;justify-content:center;overflow:hidden}.grow b{display:block;font-size:15px}.grow span{font-size:13px;color:var(--mute)}.glock{font-size:13px;color:var(--mute);margin:2px 0}#gList{max-height:58vh;overflow:auto}.ac small .more{display:block;margin-top:3px;color:#2f6f9e;font-weight:700}
 #acd{position:fixed;inset:0;z-index:50;background:rgba(20,18,30,.55);display:flex;align-items:center;justify-content:center;padding:16px}
 #acd[hidden]{display:none}
@@ -392,7 +395,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
       <li>동전으로 <b>새 비행기</b>를 사요</li>
     </ul></details>
     <p class="hintc" id="mAvg"></p>
-    <p class="hintc">v1.66 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
+    <p class="hintc">v1.67 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
   </div>
 </div>
 
@@ -683,6 +686,7 @@ function musicTick(){if(!AC||AC.state!=='running')return;musicBus();
   MU.bus.gain.setTargetAtTime(vol,AC.currentTime,.4);
   if(w<0){MU.cur=-1;return;}
   if(w!==MU.cur){MU.cur=w;MU.step=0;MU.t=AC.currentTime+.15;}
+  if(MU.t<AC.currentTime-.05)MU.t=AC.currentTime+.05; /* v1.67 대표 「노래가 이중으로 들리는 버그」: 화면이 멈췄다 돌아오면 밀린 음을 한꺼번에 몰아 치던 것 막기 */
   const th=MUSIC[MU.cur],st=60/th.bpm/2;
   const L=th.mel.length;
   while(MU.t<AC.currentTime+.25){const k=MU.step,d=th.mel[k];
@@ -696,6 +700,7 @@ function musicTick(){if(!AC||AC.state!=='running')return;musicBus();
     else if(k%4===0)mNote(mHz(bm),MU.t,st*3.6,'triangle',.10,0);
     MU.t+=st;MU.step=(k+1)%L;}}
 setInterval(musicTick,60);
+/* v1.67 앱을 내리거나 다른 화면으로 가면 소리 멈춤, 돌아오면 다시(뒤에서 겹쳐 나던 소리 막기) */document.addEventListener('visibilitychange',()=>{if(!AC)return;try{if(document.hidden)AC.suspend();else if(save.snd)AC.resume();}catch(e){}});
 
 // ---------- 3D 기본 ----------
 const cv=$('c');
@@ -1272,20 +1277,27 @@ function gsStand(par,n,h,x,y,z,flip){const g=paper(par,'gs/'+n,h,x,y,z,{flip,L:5
 
 // ---------- 1 놀이터 ----------
 /* v0.88 대표 「놀이터 장애물이 너무 작아, 날면서 재밌게 피할 게 없어」: 놀이기구를 크고 높게(위로 넘기 어렵게) + 사이 빠져나가기·지그재그 묶음 추가 */
-function bSlide(z){const o=obs('미끄럼틀'),x0=rnd(-4,4),h=9.5,g=paper(o.m,'pg/slide',h,x0,0,z,{L:6,th:.7}),w=g.userData.w;hb(o,x0,h*.45,z,w*.42,h*.45,.5);}
+/* v1.67 대표 「정글짐 사이나 동그라미(아치) 있는 데도 지나갈 수 있게」: 큰 놀이기구는 한 덩어리 대신 막대·기둥별로 부딪힘. 그림 기준 [u0,u1,v0,v1](u 왼→오, v 아래→위), 화면 왼쪽 = +x */
+const PG_BOX={'pg/gym':[[0,1,0,.14],[.03,.07,.14,.31],[.33,.38,.14,.31],[.62,.66,.14,.31],[.94,.98,.14,.31],[0,1,.31,.44],[.15,.19,.44,.61],[.54,.59,.44,.61],[.84,.88,.44,.61],[.14,.89,.61,.69],[.34,.38,.69,.86],[.69,.73,.69,.86],[.33,.74,.86,1]],
+  'pg/slide':[[0,.40,0,.55],[.36,.50,0,.72],[.74,.88,.38,.72],[.50,.76,0,.385],[.76,1,0,.25],[.50,.74,.575,.72],[.29,.92,.70,1]]};
+function pgBoxes(o,n,x0,z,h,hz,msg){const w=h*ASZ[n][0]/ASZ[n][1];for(const[u0,u1,v0,v1]of PG_BOX[n])hb(o,x0+(.5-(u0+u1)/2)*w,h*(v0+v1)/2,z,(u1-u0)/2*w,(v1-v0)/2*h,hz,msg);}
+/* v1.67 대표 「그 사이로 좀 지나갔으면」: 빈 틈(정글짐 칸·아치·그네 사이)에 코인 줄을 넣어 지나가 보게 */
+function gapCoins(x,y,z){for(let k=-1;k<=1;k++)coin(x,y,z+k*2.2);}
+function bSlide(z){const o=obs('미끄럼틀'),x0=rnd(-4,4),h=11.5;paper(o.m,'pg/slide',h,x0,0,z,{L:6,th:.7});pgBoxes(o,'pg/slide',x0,z,h,.5);} /* v1.67 대표 「동그라미 조금 더 크게, 동전은 나열할 필요 없어」: 미끄럼틀 9.5→11.5(아치 구멍 1.1→1.4m) + 구멍 부딪힘 넉넉히, 아치 코인 줄 뺌 */
 function bSwing(z){const o=obs('그네'),x0=rnd(-2.5,2.5),h=8,g=paper(o.m,'pg/swing',h,x0,0,z,{L:6,th:.6}),w=g.userData.w;
   for(const s of[-1,1])hb(o,x0+s*w*.43,h/2,z,.35,h/2,.5,'그네 기둥');hb(o,x0,h*.9,z,w*.47,.35,.4,'그네 기둥');
-  for(const s of[-1,1])hb(o,x0+s*w*.16,h*.22,z,w*.1,h*.1,.4,'그네');
+  for(const s of[-1,1])hb(o,x0+s*w*.16,h*.22,z,w*.1,h*.1,.4,'그네');gapCoins(x0,h*.55,z);
   const ph=rnd(0,6);o.stat=1;o.upd=t=>{g.userData.pv.rotation.x=Math.sin(t*1.8+ph)*.04;};}
-function bGym(z){const o=obs('정글짐'),x0=(Math.random()<.5?-1:1)*rnd(2.6,4.6),h=rnd(7.6,8.8),g=paper(o.m,'pg/gym',h,x0,0,z,{L:6,th:.7}),w=g.userData.w;hb(o,x0,h*.47,z,w*.46,h*.47,.6);}
+function bGym(z){const o=obs('정글짐'),x0=(Math.random()<.5?-1:1)*rnd(2.2,3.8),h=rnd(10,11); /* v1.67 대표 「정글짐도 너무 어려워, 넓혀줘」: 7.6~8.8 → 10~11(칸 1.2→1.6m) */paper(o.m,'pg/gym',h,x0,0,z,{L:6,th:.7});pgBoxes(o,'pg/gym',x0,z,h,.6);
+  const W=pick([[.5,.225],[.195,.225],[.8,.225],[.365,.525],[.715,.525],[.535,.775]]),w=h*ASZ['pg/gym'][0]/ASZ['pg/gym'][1];gapCoins(x0+(.5-W[0])*w,h*W[1],z);} /* 정글짐 칸 중 하나에 코인 */
 function bSeesaw(z){const o=obs('시소'),x0=rnd(-2.5,2.5),h=5,g=paper(o.m,'pg/seesaw',h,x0,0,z,{L:5,th:.5}),w=g.userData.w,ph=rnd(0,6),sp=rnd(1.6,2.3);
   const b=hb(o,x0,h*.5,z,w*.46,h*.32,.5);hb(o,x0,h*.25,z,w*.12,h*.25,.5);
   o.stat=1;o.upd=t=>{const a=.3*Math.sin(t*sp+ph);g.userData.pv.rotation.z=a;b.y=h*.5+Math.abs(a)*w*.25;};o.upd(0);} /* v0.90 크게 오르내림(타이밍) */
 function bHorse(z,_f,_s,X){const o=obs('흔들말'),x0=X!=null?X:rnd(-5,5),h=4.6,g=paper(o.m,'pg/horse',h,x0,0,z,{L:5,th:.5}),ph=rnd(0,6),s=hs(o,x0,h*.6,z,h*.42,'흔들말');
   o.stat=1;o.upd=t=>{const j=Math.abs(Math.sin(t*3+ph))*.5,dx=Math.sin(t*.9+ph)*.9;g.position.x=x0+dx;s.x=x0+dx;g.userData.pv.position.y=j;g.userData.pv.rotation.z=Math.sin(t*3+ph)*.12;s.y=h*.6+j;};o.upd(0);} /* v1.08 대표 「말도 좌우로 조금 왔다 갔다」 */
 function bSand(z){const o=obs('모래놀이 통'),x0=(Math.random()<.5?-1:1)*rnd(2.5,3.5),h=6.8,g=paper(o.m,'pg/sandbox',h,x0,0,z,{L:5,th:.6}),w=g.userData.w;hb(o,x0,h*.4,z,w*.46,h*.4,.7);}
-const PGP=[['pg/slide',9.5,.42,'미끄럼틀'],['pg/gym',8.4,.46,'정글짐'],['pg/horse',4.6,.4,'흔들말'],['pg/sandbox',6.8,.46,'모래놀이 통']];
-function pgProp(o,z,x,p){const[n,h,k,msg]=p,w=h*ASZ[n][0]/ASZ[n][1];paper(o.m,n,h,x,0,z,{L:5,th:.6});hb(o,x,h*.45,z,w*k,h*.45,.6,msg);return w;}
+const PGP=[['pg/slide',11.5,.42,'미끄럼틀'],['pg/gym',10.5,.46,'정글짐'],['pg/horse',4.6,.4,'흔들말'],['pg/sandbox',6.8,.46,'모래놀이 통']];
+function pgProp(o,z,x,p){const[n,h,k,msg]=p,w=h*ASZ[n][0]/ASZ[n][1];paper(o.m,n,h,x,0,z,{L:5,th:.6});if(PG_BOX[n])pgBoxes(o,n,x,z,h,.6,msg);else hb(o,x,h*.45,z,w*k,h*.45,.6,msg);return w;}
 // 사이 빠져나가기: 큰 놀이기구 둘이 양쪽을 막고 가운데 4m만 열림
 function bPgGap(z){const o=obs('놀이기구'),gx=rnd(-2.5,2.5),a=pick(PGP),b=pick(PGP),wa=a[1]*ASZ[a[0]][0]/ASZ[a[0]][1],wb=b[1]*ASZ[b[0]][0]/ASZ[b[0]][1];
   pgProp(o,z,gx+2+wa*a[2],a);pgProp(o,z+.5,gx-2-wb*b[2],b);for(let i=0;i<5;i++)coin(gx,rnd(2.5,4.5),z-6+i*3);}
@@ -1315,16 +1327,17 @@ function bCheer(z){const o=obs('뛰노는 아이들'),K=[],W=XW(z);const n=2+(Ma
 // v0.91 대표 「애들이 모여서 흙장난 하는 구역, 흙을 위로 뿌리면 그것도 피하게」: 흙더미 둘레 아이 셋, 둘이 번갈아 흙 덩어리를 하늘로 뿌림(뿌리기 직전 폴짝 = 신호)
 function bSandPlay(z){const o=obs('흙장난'),cx=rnd(-2.2,2.2);warn('흙장난! 날아오는 흙을 피해요');
   paper(o.m,'art/pg_mound',2.4,cx,0,z+1.2,{L:4,th:.5});hb(o,cx,.8,z+1.2,3,.8,.8,'흙더미');
-  const kids=[['art/pg_dig',cx-3.3,z,0],['art/pg_throw',cx+3.1,z+.4,1],['art/pg_shovel',cx+.2,z-1.6,1]].map(([n,x,zz,th],i)=>{const g=paper(o.m,n,1.45,x,0,zz,{L:3,th:.15});hs(o,x,.65,zz,.6,'아이'); /* v0.98 대표 「흙장난 아이들 너무 커」 2.3→1.45 */
+  /* v1.67 대표 「양쪽에서 날려서 위로밖에 못 피해, 양옆으로 피할 수 있게 타이밍」: 던지는 아이 둘을 양쪽 끝에 두고 번갈아(0.9초 차이) 바깥쪽으로만 던짐 → 한쪽이 던질 때 가운데·반대쪽은 비어 있음 */
+  const kids=[['art/pg_dig',cx,z+2.4,0],['art/pg_throw',cx+3.4,z+.4,1],['art/pg_shovel',cx-3.4,z-.4,1]].map(([n,x,zz,th],i)=>{const g=paper(o.m,n,1.45,x,0,zz,{L:3,th:.15});hs(o,x,.65,zz,.6,'아이'); /* v0.98 대표 「흙장난 아이들 너무 커」 2.3→1.45 */
     const C=[];if(th)for(let k=0;k<6;k++){const m=paper(o.m,'art/pg_clod',rnd(.8,1.05),0,0,zz,{L:1,th:.1,shadow:false});m.visible=false;C.push({m,s:hs(o,x,-50,zz,.5,'흙 덩어리'),vx:0,vy:0,vz:0,on:false});}
-    return {g,x,z:zz,th,C,t:i*.75};});
+    return {g,x,z:zz,th,C,t:i===2?.9:0,sd:x>=cx?1:-1};});
   o.zMin=z-3;o.zMax=z+4;
   o.upd=(t,dt)=>{const d=Math.min(.05,dt||0);for(const k of kids){if(!k.th){k.g.userData.pv.position.y=Math.abs(Math.sin(t*5))*.06;continue;}
       k.t+=d;const T=1.8,ph=k.t%T,pv=k.g.userData.pv; /* v1.08 대표 「아래에서 웅크렸다가 위로 던지는 신호」: 0.6초 웅크림(몸 낮추고 흔들) → 위로 쭉 펴며 던짐 */
       if(ph>T-.6){const u=(ph-(T-.6))/.6;pv.scale.set(1+u*.12,1-u*.25,1);pv.position.y=0;pv.rotation.z=Math.sin(t*30)*.04*u;}
       else if(ph<.3){const u=ph/.3;pv.scale.set(1-.08*(1-u),1+.2*(1-u),1);pv.position.y=Math.sin(u*Math.PI)*.5;pv.rotation.z=0;}
       else{pv.scale.set(1,1,1);pv.position.y=0;pv.rotation.z=0;}
-      if(Math.floor(k.t/1.8)>Math.floor((k.t-d)/1.8)){for(const c of k.C){c.on=true;c.m.visible=true;c.x=k.x+rnd(-.4,.4);c.y=1.1;c.z=k.z;c.vx=rnd(-2.2,2.2);c.vy=rnd(9,11);c.vz=rnd(-1.5,1);}}
+      if(Math.floor(k.t/1.8)>Math.floor((k.t-d)/1.8)){for(const c of k.C){c.on=true;c.m.visible=true;c.x=k.x+rnd(-.3,.3);c.y=1.1;c.z=k.z;c.vx=k.sd*rnd(.2,1.4);c.vy=rnd(9,11);c.vz=rnd(-1.2,.8);}}
       for(const c of k.C){if(!c.on)continue;c.vy-=12*d;c.x+=c.vx*d;c.y+=c.vy*d;c.z+=c.vz*d;c.m.position.set(c.x,c.y-.45,c.z);c.m.rotation.z+=d*4;c.s.x=c.x;c.s.y=c.y;c.s.z=c.z;
         if(c.y<.2){c.on=false;c.m.visible=false;c.s.y=-50;}}}};o.upd(0,0);}
 // v0.97 대표 선택 「황금 상자(깜짝 보상)」: 아주 가끔 반짝이는 선물 상자 → 먹으면 코인 폭탄·방패·부스터·자석 중 하나가 무작위
@@ -1349,6 +1362,11 @@ function giftOpen(o){o.m.visible=false;o.done=true;const k=Math.floor(Math.rando
 // ③ 대박 바람: 한 판에 한 번, 아주 큰 바람 기둥 + 하늘 높이 코인 길
 function bJackpot(z){warn('대박 바람이 와요! 타고 올라가요 ↑');windSpot(z+8,0,5.5,3.4,50);for(let i=0;i<26;i++)coin(Math.sin(i*.5)*3.2,clamp(5.2+i*.12,YL,YH-.3),z+12+i*2.2);}
 const BALLTX=['pg/ball_beach.jpg','pg/ball_star.jpg','pg/ball_drop.jpg'],BALLM={};const BALLG2=new THREE.SphereGeometry(1,28,20);
+/* v1.67 대표 「물개 공 튀겨낼 때 공이 튕겨나가는 느낌으로」: 몽돌이가 공에 닿으면 공이 옆·위·앞으로 뻥 날아가며 빙글빙글, 더는 안 부딪힘 */
+function ballKick(o){const q=o.sph[0]||{x:P.x},dir=q.x>=P.x?1:-1;o.kick={vx:dir*rnd(5,7),vy:rnd(7,9),vz:(P.vz||20)+rnd(10,13),t:0,z0:q.z!=null?q.z:P.z};o.sph.length=0;o.boxes.length=0;
+  o.m.traverse(c=>{if(c.isMesh&&c.material===shadowMat)c.visible=false;});
+  o.upd=(t,dt)=>{dt=dt||0;const k=o.kick;k.t+=dt;o.m.position.x+=k.vx*dt;o.m.position.y+=k.vy*dt;o.m.position.z+=k.vz*dt;k.vy-=16*dt;
+    o.m.children.forEach(c=>{if(c.isMesh){c.rotation.x+=dt*16;c.rotation.z+=dt*7*dir;}});const bz=o.m.position.z+k.z0;o.zMin=o.zMax=bz;o.m.visible=k.t<2.5;};}
 function bBall(z,x){const o=obs('공'),r=rnd(1.2,1.7),x0=x!=null?x:rnd(-5,5),hgt=rnd(3.5,6.5),sp=rnd(2,2.8),ph=rnd(0,6),sw=rnd(1,3),tp=pick(BALLTX);
   const m=new THREE.Mesh(BALLG2,BALLM[tp]||(BALLM[tp]=new THREE.MeshLambertMaterial({map:atex(tp)})));m.scale.setScalar(r);o.m.add(m);const s=hs(o,x0,r,z,r);
   const sh=mesh(DISC,shadowMat,x0,.03,z,r,1,r,o.m);
@@ -2215,7 +2233,7 @@ const CHARS=[
 ];
 // v0.31: 확정 가격. 여울은 별 30개 또는 한 판 3,000m (별은 ②단계에서 추가)
 // v0.46: 대표님 "캐릭터 값도 다른 게임 참고해서" → 지하철 서퍼처럼 단계마다 약 3배(한 판 77개 기준 20판·60판·150판·400판). 여울은 목표 달성으로만(알토·크로시 비밀 캐릭터 방식)
-[3000,1500,1500,4500,4500,12000,12000,30000,null].forEach((v,i)=>{CHARS[i].cost=v;});CHARS[8].req={star:300,dist:3000};CHARS[9].cost=0; /* v1.59 대표 「토리도 1500코인, 뽀글이는 3000코인」 */CHARS[10].cost=1500;CHARS[11].cost=4500;CHARS[12].cost=12000;CHARS[13].cost=null;CHARS[13].hidden=1; /* v1.58 구미호는 히든: 실루엣만, 아직 못 엶 */ // v0.35: 별 10배
+[3000,1500,1500,4500,4500,12000,12000,30000,null].forEach((v,i)=>{CHARS[i].cost=v;});CHARS[8].req={star:300,dist:3000};CHARS[9].cost=0; /* v1.59 대표 「토리도 1500코인, 뽀글이는 3000코인」 */CHARS[3].cost=1000; /* v1.67 대표 「물개를 아기들보다 더 빨리 살 수 있게, 놀이터 특화 캐릭터니까」: 4500→1000 */CHARS[10].cost=1500;CHARS[11].cost=4500;CHARS[12].cost=12000;CHARS[13].cost=null;CHARS[13].hidden=1; /* v1.58 구미호는 히든: 실루엣만, 아직 못 엶 */ // v0.35: 별 10배
 const RIG=[ // v0.8: 종이 비행기는 앞쪽(기수)에 앉아 두 손으로 앞을 잡음 → 그 부분 종이가 꾸깃
  {seat:[0,.02,.62],hand:[.13,.08,.62],s:.5},{seat:[0,.02,.64],hand:[.13,.08,.62],s:.5},{seat:[0,.04,.66],hand:[.13,.1,.62],s:.5},{seat:[0,.04,.66],hand:[.13,.1,.62],s:.5},
  {seat:[0,-1.5,-.12],hand:[.26,.72,.06],s:.5},{seat:[0,.02,.4],hand:[.14,.08,.6],s:.5},{seat:[0,.1,.42],hand:[.16,.04,.5],s:.5},{seat:[0,-.42,0],hand:[.34,.75,0],s:.65}];
@@ -2227,7 +2245,7 @@ const ART_PILOT=true,ART_FILE=['penguin','tori','sora','seal','duck','panda','ot
 /* v1.59 대표 「토리 엄마가 날려준다매 그 모션은 왜 없어?」→ 캐릭터 능력 4개(토리·펭귄·판다·여우) */
 const ABIL={3:'공 묘기: 축구공·놀이터 공은 코로 튕겨 내요',4:'꽥!: 비둘기·참새·오리가 비켜 가요',6:'조개 주머니: 동전을 더 멀리서 끌어와요',10:'보물 냄새: 황금 상자가 더 자주 나와요',11:'볼주머니: 동전을 1.3배 더 얻어요',12:'어흥 돌진: 부스터가 1.5배 오래가요',2:'천사 날개: 고도 게이지가 15% 천천히 줄어요',13:'아홉 꼬리: 출발 후 300m 동안 무적이에요',7:'밤눈: 구름 속에서도 앞이 잘 보이고 조종이 그대로예요',1:'엄마가 출발할 때 힘껏 날려 줘요 (2초 부스터)',0:'땅에 닿아도 한 판에 한 번 통통 튀어 올라요',5:'통통한 몸으로 한 번 막아 줘요 (방패 1개)',8:'복슬 꼬리로 두 번 막아 줘요 (방패 2개)'};
 const BASIC_ONLY=ci=>false,NO_ACC=ci=>false; /* v1.61 새 캐릭터 등 소품 생김 */ /* v1.58 새 캐릭터도 의상 12벌·윙슈트 그림 받음(11/28). 등 소품만 아직 없음 */ /* v1.58 새 캐릭터는 아직 기본 비행모자(서 있는 그림)만 있음 → 의상·소품·앉은 그림 대신 기본 그림 */
-const CORDER=[9,1,2,0,3,4,5,6,7,8,10,11,12,13]; /* 캐릭터 화면 순서: 기본 병아리 맨 앞, 구미호 맨 끝 */
+const CORDER=[9,3,1,2,0,4,5,6,7,8,10,11,12,13]; /* 캐릭터 화면 순서: 기본 병아리 맨 앞, 구미호 맨 끝 */
 const ART_SZ={penguin:[183,266,182,252],tori:[197,272,190,258],sora:[194,271,191,257],seal:[175,266,176,252],duck:[174,266,172,253],panda:[179,266,179,252],otter:[173,267,175,252],owl:[183,257,183,257],fox:[182,284,199,273],chick:[191,257,191,257],dog:[172,257,172,257],hamster:[173,257,173,257],tiger:[189,257,189,257],gumiho:[201,257,201,257]}; // 뒤 w,h · 앞 w,h(px)
 function artPilot(P0,ci,outfit){if(BASIC_ONLY(ci))outfit='seat_00_basic'; /* v1.58 대표 「다 앉아있어야 된다니까」: 새 캐릭터도 앉은 그림 */const n=ART_FILE[ci]||'tori',sz=ART_SZ[n],H=outfit==='wingsuit'?1.02*1.45:1.02, /* v0.87 대표 윙슈트는 지금 캐릭터의 120% */dir='char/'+(outfit||'00_basic')+'/';P0.artH=H;
   P0.body.traverse(o=>{if(o.isMesh)o.visible=false;}); // 공 모양 몸은 숨김(팔 계산은 그대로 돌아가도 안 보임)
@@ -2675,7 +2693,7 @@ function update(dt,ts){
       if(Math.hypot(ex/(q.r+HX+NEAR),ey/(q.r+HY+NEAR),ez/(q.r+HZ))<1)r=Math.max(r,1);}
     if(r<2&&o.custom)r=Math.max(r,o.custom());
     if(r===2){o.hitF=true;if(safe)continue;
-      /* v1.61 대표 「나머지 6마리 능력 오케이」 */ if(save.ch===3&&o.name==='공'){P.inv=Math.max(P.inv,.5);popup('몽돌이 코로 공을 튕겼어요!',1);SFX.shield();continue;}
+      /* v1.61 대표 「나머지 6마리 능력 오케이」 */ if(save.ch===3&&o.name==='공'){P.inv=Math.max(P.inv,.5);if(!o.kick)ballKick(o);popup('몽돌이 코로 공을 튕겼어요!',1);SFX.shield();continue;}
       if(save.ch===4&&/비둘기|참새|오리 행렬/.test(o.name)){P.inv=Math.max(P.inv,.5);popup('꽥! 새들이 비켜 갔어요',1);SFX.shield();continue;}
       if(P.shield>0){P.shield--;P.inv=1.3;comboEnd();popup(save.ch===5?'판이가 몸으로 막았어요!':save.ch===8?'여울이 꼬리가 막았어요!':'방패가 막았어요!',save.ch===5||save.ch===8);SFX.shield();P.shake=.3;continue;}
       crash(msg||o.name);return;}
@@ -2890,7 +2908,7 @@ function acDetail(i,src){const c=CRAFTS[i],d=$('acd'),sd=skDesc(i);d.innerHTML='
   box.append(top,bars,sk,row);d.append(box);d.hidden=false;d.onclick=e=>{if(e.target===d)d.hidden=true;};}
 /* v1.14 메뉴 「장애물 가이드」: 맵마다 나오는 장애물 그림 + 피하는 법(게임 중 글씨 대신 여기서 미리 봄) */
 const GUIDE=[
- [['pg/horse','흔들말','위아래로 흔들리며 좌우로 왔다 갔다. 틈을 노려요'],['🏐','튀는 공','땅에 닿아 찌그러지면 곧 튀어 올라요'],['art/pg_throw','흙장난 아이들','웅크리면 곧 흙을 위로 던져요'],['pg/gym','정글짐·미끄럼틀','큰 놀이기구 사이 빈 곳으로'],['art/kid_a','뛰노는 아이들','길 가운데를 뛰어다녀요']],
+ [['pg/horse','흔들말','위아래로 흔들리며 좌우로 왔다 갔다. 틈을 노려요'],['🏐','튀는 공','땅에 닿아 찌그러지면 곧 튀어 올라요'],['art/pg_throw','흙장난 아이들','웅크리면 곧 흙을 위로 던져요'],['pg/gym','정글짐·미끄럼틀','칸 사이·아치 구멍으로 쏙! 코인을 따라가요'],['art/kid_a','뛰노는 아이들','길 가운데를 뛰어다녀요']],
  [['art/car_f','자동차','차들 사이 빈 차선으로'],['art/cat','담장 고양이','멈춰서 웅크리면 곧 점프'],['art/kr_pots','화분','덜컹덜컹 흔들리면 곧 떨어져요'],['art/sparrow','참새','전깃줄에서 들썩이면 내려와요'],['art/pigeon','비둘기','푸드덕하면 날아올라요'],['art/smoker','담배 연기','연기에 닿으면 어지러워요'],['art/fb_a','붕어빵 노점','길 한쪽을 막아요. 반대쪽으로']],
  [['art/tractor_f','트랙터','앞에서 다가와요. 옆으로 비켜요'],['art/bale','볏짚 더미','더미 사이 틈으로'],['art/dragonfly','잠자리','이리저리 날아다녀요'],['art/ducks','오리 행렬','줄지어 길을 건너요']],
  [['art/cr_rock','바위','바위 사이 틈으로'],['art/branch','나뭇가지','가지 위나 아래로'],['art/bridge','출렁다리','다리 위나 아래로'],['art/cr_fish_r','물고기','물결 고리가 생기면 곧 뛰어요. 통통 다가오는 물고기도 있어요'],['art/cr_frog','개구리','웅크리고 부르르 떨면 곧 뛰어요']],
@@ -2902,12 +2920,16 @@ const GUIDE=[
  [['art/kr_house','꺾인 골목','건물이 길을 막아요. 화살표 쪽으로'],['art/kr_house','지그재그 골목','1200m부터 자주: 이리저리 꺾여요'],['art/mk_cart','리어카','길을 가로질러요'],['art/mk_clothbike','옷 배달 오토바이','앞에서 달려와요'],['art/mk_aj1','흥정하는 아주머니','길에 서 있어요'],['art/mk_hang','매달린 굴비·고추','위에 걸려 있어요. 아래로'],['art/mk_tteok','떡볶이 김','김에 닿으면 앞이 흐려요']],
  [['art/kr_villa','꺾인 골목','길이 꺾여요. 미리 방향을'],['art/kr_house','갈림길','진입금지 표시 길은 막다른 길! 화살표 쪽으로'],['art/kr_villa','지그재그 골목','1200m부터: 세 번 꺾여요. 화살표를 따라'],['art/car_f','골목 자동차','골목으로 들어와요. 위로'],['art/kid_a','뛰는 아이들','웅크리면 곧 점프'],['art/shirt','빨랫줄','줄 위나 아래로'],['art/cat','담장 고양이','웅크리면 곧 점프']]];
 function guideOpen(){state='guide';const L=$('gList');L.innerHTML='';const top=Math.max(1,save.maxSt||1);
-  STAGES.forEach((st,i)=>{const sec=document.createElement('div');sec.className='gsec';const h=document.createElement('h3');
-    const open=i<top;h.textContent=(i+1)+'. '+(open?st.name:'아직 못 가 본 동네');sec.append(h);
+  /* v1.67 대표 「챕터별로 나눠서 글자를 누르면 밑에 펼쳐지게」: 맵 이름(챕터)을 누르면 그 맵 장애물이 펼쳐짐. 처음엔 지금 가장 멀리 간 맵만 펼침 */
+  STAGES.forEach((st,i)=>{const sec=document.createElement('div');sec.className='gsec';const h=document.createElement('button');h.type='button';h.className='gchap';
+    const open=i<top,n=(GUIDE[i]||[]).length;h.innerHTML='<b></b><small></small><i>▾</i>';h.querySelector('b').textContent=(i+1)+'. '+(open?st.name:'아직 못 가 본 동네');h.querySelector('small').textContent=open?'장애물 '+n+'개':'🔒';sec.append(h);
+    const body=document.createElement('div');body.className='gbody';sec.append(body);
     /* v1.54 대표 「못 가 본 동네도 아예 안 보이는 것보다 시커먼 실루엣으로 잠가서 보여줘」 */
-    if(!open){const p=document.createElement('p');p.className='glock';p.textContent='🔒 여기까지 날아가면 열려요';sec.append(p);}
+    if(!open){const p=document.createElement('p');p.className='glock';p.textContent='🔒 여기까지 날아가면 열려요';body.append(p);}
     (GUIDE[i]||[]).forEach(([a,n,t])=>{const r=document.createElement('div');r.className='grow'+(open?'':' lk');const th=document.createElement('div');th.className='gth';th.append(thumb(a,44));
-      const tx=document.createElement('div');tx.innerHTML='<b></b><span></span>';tx.querySelector('b').textContent=open?n:'???';tx.querySelector('span').textContent=open?t:'아직 몰라요';r.append(th,tx);sec.append(r);});
+      const tx=document.createElement('div');tx.innerHTML='<b></b><span></span>';tx.querySelector('b').textContent=open?n:'???';tx.querySelector('span').textContent=open?t:'아직 몰라요';r.append(th,tx);body.append(r);});
+    const set=on=>{sec.classList.toggle('on',on);};set(i===top-1);
+    h.onclick=()=>{audioInit();SFX.ui();set(!sec.classList.contains('on'));};
     L.append(sec);});
   show('guide');}
 
