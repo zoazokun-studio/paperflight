@@ -2,28 +2,29 @@
    - 처음 켤 때 게임 화면·3D 엔진·묶음 그림(atlas)을 미리 담아 둠
    - 그 밖의 그림은 한 번 본 뒤 담아 두고, 다음부터는 인터넷 없이도 열림
    - CACHE 이름은 도구_출시용만들기.py 가 게임 버전으로 바꿔 넣음(버전이 바뀌면 옛 담음을 지움) */
-const CACHE = 'paperflight-1.73';
+const CACHE = 'paperflight-1.75';
 const CORE = [
  "./",
  "./index.html",
  "./manifest.json",
  "./app_icon/icon-192.png",
  "./app_icon/icon-512.png",
- "./atlas/a0.webp?v=175",
- "./atlas/a1.webp?v=175",
- "./atlas/a10.webp?v=175",
- "./atlas/a11.webp?v=175",
- "./atlas/a12.webp?v=175",
- "./atlas/a13.webp?v=175",
- "./atlas/a14.webp?v=175",
- "./atlas/a2.webp?v=175",
- "./atlas/a3.webp?v=175",
- "./atlas/a4.webp?v=175",
- "./atlas/a5.webp?v=175",
- "./atlas/a6.webp?v=175",
- "./atlas/a7.webp?v=175",
- "./atlas/a8.webp?v=175",
- "./atlas/a9.webp?v=175",
+ "./atlas/a0.webp?v=176",
+ "./atlas/a1.webp?v=176",
+ "./atlas/a10.webp?v=176",
+ "./atlas/a11.webp?v=176",
+ "./atlas/a12.webp?v=176",
+ "./atlas/a13.webp?v=176",
+ "./atlas/a14.webp?v=176",
+ "./atlas/a15.webp?v=176",
+ "./atlas/a2.webp?v=176",
+ "./atlas/a3.webp?v=176",
+ "./atlas/a4.webp?v=176",
+ "./atlas/a5.webp?v=176",
+ "./atlas/a6.webp?v=176",
+ "./atlas/a7.webp?v=176",
+ "./atlas/a8.webp?v=176",
+ "./atlas/a9.webp?v=176",
  "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
  "https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap"
 ];
