@@ -88,7 +88,7 @@ canvas#c{display:block;width:100%;height:100%;position:fixed;inset:0}
 @keyframes againPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 .gapline{font-family:var(--display);font-size:17px;color:var(--accent);margin:4px 0}
 /* v1.23 대표 「두 번 터치 말고 버튼으로」: 대시는 왼쪽 아래 ◀ ▶ 버튼(가운데 남은 개수), 부스터는 오른쪽 아래 버튼. 두 번 톡톡 기술은 끔 */
-#dashInfo{position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 8px);display:flex;align-items:center;gap:4px;padding:5px;border-radius:44px;font-family:var(--display);font-size:16px;border:3px solid var(--ink);background:#fff;color:var(--ink);box-shadow:4px 4px 0 var(--ink);touch-action:none}
+#dashInfo{position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 8px);display:flex;align-items:center;gap:3px;padding:4px;border-radius:36px;font-family:var(--display);font-size:16px;border:3px solid var(--ink);background:#fff;color:var(--ink);box-shadow:3px 3px 0 var(--ink);touch-action:none} /* v1.84 대표 「대쉬 버튼 너무 커서 잘못 눌려서 자꾸 죽어, 조금 작게」: 64→48px */
 #dashInfo[hidden]{display:none}
 /* v1.24 대표 「버튼 위치는 유저가 정할 수 있는 창」·「상점 뒤로가기 버튼」 */
 .shead{position:sticky;top:-18px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-18px -18px 0;padding:14px 18px 8px;background:var(--paper);border-radius:15px 15px 0 0}
@@ -123,10 +123,10 @@ canvas#c{display:block;width:100%;height:100%;position:fixed;inset:0}
 .bpbar{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 40%);display:flex;justify-content:center;gap:10px}
 .bpbar button{min-width:120px;min-height:48px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font-family:var(--display);font-size:17px;box-shadow:3px 3px 0 var(--ink)}
 #bpSave{background:var(--accent);color:#fff}
-#dashInfo button{width:64px;height:64px;border-radius:50%;border:3px solid var(--ink);background:#7fd3f5;color:var(--ink);font-size:24px;font-family:var(--display);padding:0;touch-action:none}
+#dashInfo button{width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:#7fd3f5;color:var(--ink);font-size:19px;font-family:var(--display);padding:0;touch-action:none}
 #dashInfo button:active{transform:scale(.92)}
 #dashInfo.used button{background:#ddd;color:#888}
-#dashN{min-width:44px;text-align:center;line-height:1.05;white-space:pre}
+#dashN{min-width:34px;font-size:14px;text-align:center;line-height:1.05;white-space:pre}
 #dashInfo.used{background:#ddd;color:#888}
 .ac small .sk{display:block;margin-top:3px;color:#2f6f9e;font-weight:700}
 .ac{cursor:pointer}
@@ -162,14 +162,33 @@ body.gd #hint{top:calc(max(10px,env(safe-area-inset-top,0px)) + 124px)}body.gd #
 #gAlt span{color:#e4572e;font-size:17px;line-height:1.25;text-shadow:-2px 0 #fff,2px 0 #fff,0 -2px #fff,0 2px #fff,-1px -1px #fff,1px 1px #fff,-1px 1px #fff,1px -1px #fff,0 3px 3px rgba(0,0,0,.25)} /* v1.75 대표 「파란 텍스트 창 없애고 글자는 빨간색」 */
 #gAlt em{display:block;font-style:normal;font-size:22px}
 @keyframes gCl{to{transform:translateX(-8px)}}
-#gCard{position:fixed;left:50%;top:calc(max(10px,env(safe-area-inset-top,0px)) + 124px);width:min(360px,90vw);transform:translate(-50%,-12px) scale(.9);opacity:0;pointer-events:none;z-index:29;
-  background:#fff;border:3px solid #16205a;border-radius:18px;box-shadow:0 5px 0 #16205a;color:var(--ink);font-family:var(--display);text-align:center;overflow:hidden;transition:opacity .2s,transform .3s cubic-bezier(.3,1.5,.5,1)}
+/* v1.84 대표 「카트라이더 처음 운전 가르쳐 주는 것처럼 친절한 문구를 위에」「코치는 종이로 접은 아이 1번」: 종이접기 꼬마(ui/coach.png)가 코치로 말풍선에서 알려 줌 + 미션 번호·진행 점 + 지나가면 「미션 성공!」 도장 */
+#gCard{position:fixed;left:50%;top:calc(max(10px,env(safe-area-inset-top,0px)) + 112px);width:min(384px,94vw);transform:translate(-50%,-12px) scale(.9);opacity:0;pointer-events:none;z-index:29;
+  display:flex;align-items:flex-start;gap:6px;color:var(--ink);font-family:var(--display);transition:opacity .2s,transform .3s cubic-bezier(.3,1.5,.5,1)}
 #gCard.on{opacity:1;transform:translate(-50%,0) scale(1)}
-#gCard .gh{background:linear-gradient(#6cc6ff,#2f86e6);color:#fff;text-shadow:0 2px 0 #16205a;font-size:21px;padding:6px 10px 7px;border-bottom:3px solid #16205a}
-#gCard .gb{display:flex;align-items:center;gap:10px;padding:10px 12px 4px;text-align:left}
-#gCard .gi{flex:none;width:68px;display:flex;justify-content:center;align-items:center}#gCard .gi .thumb.emo{font-size:46px}
-#gCard .gt{font-size:16px;line-height:1.4}#gCard .gt b{color:#e4572e;font-weight:400}
-#gCard .gf{font-size:15px;color:#2f86e6;padding:4px 0 9px;animation:gTp 1s ease-in-out infinite}
+#gCard .gc{flex:none;width:72px;text-align:center}
+#gCard .gc img{display:block;width:68px;height:68px;object-fit:cover;margin:0 auto;border-radius:50%;background:radial-gradient(#fffbe0,#ffd34d);border:3px solid #16205a;box-shadow:0 4px 0 #16205a;box-sizing:border-box}
+#gCard.on .gc img{animation:gBob 1.4s ease-in-out infinite}@keyframes gBob{50%{transform:translateY(-4px) rotate(-3deg)}}
+#gCard .gnm{display:inline-block;position:relative;margin-top:-4px;background:#16205a;color:#fff;font-size:12px;border-radius:8px;padding:1px 7px 2px}
+#gCard .gbub{flex:1;min-width:0;position:relative;background:#fff;border:3px solid #16205a;border-radius:16px;box-shadow:0 5px 0 #16205a;text-align:left;padding:6px 11px 3px}
+#gCard .gbub::before,#gCard .gbub::after{content:'';position:absolute;top:22px;border-style:solid;border-color:transparent}
+#gCard .gbub::before{left:-14px;border-width:8px 14px 8px 0;border-right-color:#16205a}
+#gCard .gbub::after{left:-9px;top:24px;border-width:6px 10px 6px 0;border-right-color:#fff}
+#gCard .gm{display:flex;align-items:center;gap:6px;font-size:13px}
+#gCard .gn{background:#2f86e6;color:#fff;border-radius:9px;padding:1px 8px 2px}
+#gCard .gdots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#d6e6f4;margin-right:3px}#gCard .gdots i.on{background:#36b52a}#gCard .gdots i.now{background:#ffb300;box-shadow:0 0 0 2px #fff3b0}
+#gCard .gh{font-size:20px;color:#16205a;margin:3px 0 2px}
+#gCard .gb{display:flex;align-items:center;gap:8px}
+#gCard .gt{flex:1;min-width:0;font-size:15px;line-height:1.42}#gCard .gt b{color:#e4572e;font-weight:400}
+#gCard .gt .tw{opacity:0;animation:gTw .01s linear forwards}@keyframes gTw{to{opacity:1}}
+#gCard .gi{flex:none;width:52px;display:flex;justify-content:center;align-items:center}#gCard .gi .thumb.emo{font-size:38px}
+#gCard .gi img.gw{width:48px;height:48px;border-radius:50%;background:radial-gradient(#5aa9e6,#2f86e6);border:3px solid #16205a;box-sizing:border-box}
+#gCard .gf{font-size:14px;color:#e4572e;text-align:right;padding:3px 0 5px;animation:gTp 1s ease-in-out infinite;transform-origin:right center}
+#gOK{position:fixed;left:50%;top:40%;z-index:30;pointer-events:none;opacity:0;font-family:var(--display);font-size:38px;color:#fff;white-space:nowrap;background:linear-gradient(#6fe06a,#2e9e2a);border:4px solid #16205a;border-radius:22px;padding:4px 22px 9px;box-shadow:0 6px 0 #16205a;text-shadow:0 3px 0 #16205a;transform:translate(-50%,-50%)}
+#mapPeek{position:fixed;right:max(10px,env(safe-area-inset-right,0px));top:calc(max(10px,env(safe-area-inset-top,0px)) + 150px);width:150px;z-index:28;pointer-events:none;opacity:0;transform:translateX(30px);transition:opacity .35s,transform .45s cubic-bezier(.3,1.4,.5,1);background:#fff;border:3px solid #16205a;border-radius:14px;box-shadow:0 4px 0 #16205a;overflow:hidden;font-family:var(--display);color:#16205a;text-align:center}
+#mapPeek.on{opacity:1;transform:none}#mapPeek img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:3px solid #16205a}#mapPeek div{padding:3px 4px 5px;line-height:1.15}#mapPeek b{display:block;font-weight:400;font-size:11px;color:#2f86e6}#mapPeek span{font-size:16px}
+#gOK.on{animation:gOKa 1.15s ease-out forwards}
+@keyframes gOKa{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-10deg)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.14) rotate(-4deg)}32%{transform:translate(-50%,-50%) scale(1) rotate(-4deg)}78%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}100%{opacity:0;transform:translate(-50%,-75%) scale(.95) rotate(-4deg)}}
 @keyframes gTp{50%{transform:scale(1.07)}}
 #gHand.gt{opacity:1;animation:gHt 1s ease-in-out infinite}@keyframes gHt{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(10px) scale(.88)}}
 
@@ -317,7 +336,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
 #menu .mnav button::before{font-size:30px;line-height:1.1;text-shadow:0 2px 0 rgba(22,32,90,.45)}
 #menu #bHangar::before,#menu #bChar::before,#menu #bGuide::before{content:'';width:52px;height:40px;background:center/contain no-repeat;filter:drop-shadow(0 2px 0 rgba(22,32,90,.55))}
 #menu #bHangar::before{background-image:url(sprites/01.png);rotate:-18deg} /* v1.54 대표 「상점은 종이비행기 느낌 아이콘, 캐릭터는 우리 기본 캐릭터(아기 토리)」 */
-#menu #bChar::before{background-image:url(char/00_basic/tori_front.png);height:46px;margin-top:-6px}
+#menu #bChar::before{background-image:url(char/01_leather/tori_front.png); /* v1.84 대표 「의상 버튼 캐릭터는 전처럼 옷 입혀줘, 무스탕+비행모자+빨간 마후라 세트」 */height:46px;margin-top:-6px}
 #menu #bGuide::before{background-image:url(art/pigeon.png);width:56px}
 #menu .card #bHangar{background:linear-gradient(#ffb36b,#f0731f)}#menu .card #bChar{background:linear-gradient(#c59bff,#8a52e6)}
 #menu .howd{background:rgba(14,22,70,.35);border-radius:14px;padding:6px 12px;font-size:14px}
@@ -395,7 +414,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
 <div id="warn"></div>
 <div id="poster" hidden><canvas id="pfx"></canvas><div class="pcard"><b class="ptag">🎉 새로운 맵 오픈! 🎉</b><div class="pwrap"><img id="pImg" alt=""><div id="pPilot"><img id="pAcc" alt="" hidden></div></div><small id="pSt"></small><b class="pname" id="pName"></b><span class="phint">화면을 누르면 계속 날아요</span></div></div>
 <div id="banner"><img id="bnImg" alt="" hidden><small id="bnSt">STAGE 1</small><b id="bnName">놀이터</b><span id="bnSub"></span></div>
-<div id="hint" hidden></div><div id="gHand">👆</div><svg id="gPath"><defs><marker id="gAh" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff" stroke="#16205a" stroke-width="1.5"/></marker></defs><path class="pl pb"/><path class="pl pw" marker-end="url(#gAh)"/></svg><div id="gAlt"><b>◀</b><span><em>고도</em>바닥나면 떨어져요!</span></div><div id="gCard"><div class="gh"></div><div class="gb"><div class="gi"></div><div class="gt"></div></div><div class="gf">👆 화면을 누르면 출발!</div></div><button id="gSkip" type="button" hidden>건너뛰기 ⏭</button>
+<div id="hint" hidden></div><div id="gHand">👆</div><svg id="gPath"><defs><marker id="gAh" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff" stroke="#16205a" stroke-width="1.5"/></marker></defs><path class="pl pb"/><path class="pl pw" marker-end="url(#gAh)"/></svg><div id="gAlt"><b>◀</b><span><em>고도</em>바닥나면 떨어져요!</span></div><div id="gCard"><div class="gc"><img src="ui/coach.png" alt=""><span class="gnm">비행 코치</span></div><div class="gbub"><div class="gm"><span class="gn"></span><span class="gdots"></span></div><div class="gh"></div><div class="gb"><div class="gt"></div><div class="gi"></div></div><div class="gf">👆 화면을 누르면 출발!</div></div></div><div id="gOK">미션 성공! 👍</div><div id="mapPeek"><img alt=""><div><b></b><span></span></div></div><button id="gSkip" type="button" hidden>건너뛰기 ⏭</button>
 <div id="skfx"></div><button id="boost" type="button" hidden>부스터</button><div id="dashInfo" hidden><button id="dashL" type="button" aria-label="왼쪽 대시">◀</button><span id="dashN">×1</span><button id="dashR" type="button" aria-label="오른쪽 대시">▶</button></div>
 
 <div class="screen" id="menu">
@@ -430,7 +449,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
       <li>동전으로 <b>새 비행기</b>를 사요</li>
     </ul></details>
     <p class="hintc" id="mAvg"></p>
-    <p class="hintc">v1.83 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
+    <p class="hintc">v1.84 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
   </div>
 </div>
 
@@ -683,7 +702,9 @@ const stageName=s=>s<STAGES.length?STAGES[s].name:STAGES[STAGES.length-1].name+'
 /* v0.81 대표 「한강이 너무 짧아, 길게」: 맵마다 길이(len, 기본 1000m)를 따로 */
 const stLen=s=>STG(s).len||1000;
 function stStart(s){let z=0;for(let i=0;i<s;i++)z+=stLen(i);return z;}
-const stageOf=z=>{let s=0,acc=0;if(!(z>0))return 0;while(s<400&&z>=acc+stLen(s)){acc+=stLen(s);s++;}return s;};
+/* v1.84 대표 「놀이터 가이드 끝나면 끊기지 말고 앞으로 가면서 1스테이지로」: 가이드는 낮은 동네 바로 앞(z<0) 놀이터 구간에서 → 그대로 날아서 z=0 낮은 동네로 */
+let GNEG=false;
+const stageOf=z=>{let s=0,acc=0;if(z<0&&GNEG)return PG_ST;if(!(z>0))return 0;while(s<400&&z>=acc+stLen(s)){acc+=stLen(s);s++;}return s;};
 const FREE_ST=STAGES.findIndex(st=>st.name==='좁은 골목길')+1, /* 12/03 대표 「좁은 골목길까지 열고 좁은 골목길 깨면 다음 스테이지로 넘어가게 하자 테스터들」: 테스트 기간엔 한국 맵 11개(좁은 골목길까지) 처음부터 열림·코인 0, 나라맵은 깨야 열림. 정식 출시 땐 1로 되돌리기 */contCost=n=>n<=FREE_ST?0:50*(n-1); /* 12/03 대표 「낮은 동네까지」「테스터 출시판에」: 놀이터를 안 깨도 2번 맵(낮은 동네)까지 처음부터 고를 수 있고 코인도 안 듦 */
 
 // ---------- 소리 (Web Audio, 파일 없음) ----------
@@ -871,7 +892,7 @@ function makeChunk(k){const z0=k*CH,mid=z0+CH/2,S=STG(stageOf(z0+1)),g=new THREE
   }
   g.traverse(o=>{if(o.isMesh){o.castShadow=false;}});scene.add(g);chunks.set(k,g);}
 function updateChunks(z){const k0=Math.floor(z/CH)-1,k1=Math.floor((z+180)/CH);
-  for(let k=k0;k<=k1;k++)if(k>=0&&!chunks.has(k))makeChunk(k);
+  for(let k=k0;k<=k1;k++)if((k>=0||GNEG)&&!chunks.has(k))makeChunk(k);
   for(const [k,g] of chunks)if(k<k0){scene.remove(g);chunks.delete(k);}}
 
 // ---------- 장애물 ----------
@@ -3193,7 +3214,7 @@ const CHARS=[
 ];
 // v0.31: 확정 가격. 여울은 별 30개 또는 한 판 3,000m (별은 ②단계에서 추가)
 // v0.46: 대표님 "캐릭터 값도 다른 게임 참고해서" → 지하철 서퍼처럼 단계마다 약 3배(한 판 77개 기준 20판·60판·150판·400판). 여울은 목표 달성으로만(알토·크로시 비밀 캐릭터 방식)
-[3000,1500,1500,4500,4500,12000,12000,30000,null].forEach((v,i)=>{CHARS[i].cost=v;});CHARS[8].req={star:300,dist:3000};CHARS[9].cost=0; /* v1.59 대표 「토리도 1500코인, 뽀글이는 3000코인」 */CHARS[3].cost=1000; /* v1.67 대표 「물개를 아기들보다 더 빨리 살 수 있게, 놀이터 특화 캐릭터니까」: 4500→1000 */CHARS[10].cost=1500;CHARS[11].cost=4500;CHARS[12].cost=12000;CHARS[13].cost=null;CHARS[13].hidden=1; /* v1.58 구미호는 히든: 실루엣만, 아직 못 엶 */ // v0.35: 별 10배
+[3000,1500,1500,4500,4500,12000,12000,30000,null].forEach((v,i)=>{CHARS[i].cost=v;});CHARS[8].req={star:300,dist:3000};CHARS[9].cost=0; /* v1.59 대표 「토리도 1500코인, 뽀글이는 3000코인」 */CHARS[3].cost=500; /* v1.84 대표 「몽돌 코인 500개로」: 1000→500 */ /* v1.67 대표 「물개를 아기들보다 더 빨리 살 수 있게, 놀이터 특화 캐릭터니까」: 4500→1000 */CHARS[10].cost=1500;CHARS[11].cost=4500;CHARS[12].cost=12000;CHARS[13].cost=null;CHARS[13].hidden=1; /* v1.58 구미호는 히든: 실루엣만, 아직 못 엶 */ // v0.35: 별 10배
 const RIG=[ // v0.8: 종이 비행기는 앞쪽(기수)에 앉아 두 손으로 앞을 잡음 → 그 부분 종이가 꾸깃
  {seat:[0,.02,.62],hand:[.13,.08,.62],s:.5},{seat:[0,.02,.64],hand:[.13,.08,.62],s:.5},{seat:[0,.04,.66],hand:[.13,.1,.62],s:.5},{seat:[0,.04,.66],hand:[.13,.1,.62],s:.5},
  {seat:[0,-1.5,-.12],hand:[.26,.72,.06],s:.5},{seat:[0,.02,.4],hand:[.14,.08,.6],s:.5},{seat:[0,.1,.42],hand:[.16,.04,.5],s:.5},{seat:[0,-.42,0],hand:[.34,.75,0],s:.65}];
@@ -3589,11 +3610,11 @@ $('dashL').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefau
 // ---------- 갱신 ----------
 function update(dt,ts){
   if(!(dt>0))return; // 같은 시각 프레임(dt=0)이면 건너뜀: 0으로 나눠 기울기가 NaN이 되는 것 방지
-  const c=P.c,s=P.stage,f=Math.min(1,(P.z-stStart(s))/1000);
+  const c=P.c,s=P.stage,f=Math.max(0,Math.min(1,(P.z-stStart(s))/1000));
   const kx=(kb.ArrowRight?1:0)-(kb.ArrowLeft?1:0),ky=(kb.ArrowUp?1:0)-(kb.ArrowDown?1:0);
   if(kx||ky){P.tx=clamp(P.tx-kx*7*dt,-XW(P.z),XW(P.z));P.ty=clamp(P.ty+ky*5.5*dt,YL,YH);}
   const boostOn=P.boost==='on';
-  P.vz=Math.min(32,(s===0?12+5*f:16+2.4*Math.min(s,6)+2*f)) /* v1.75 대표 「놀이터 너무 빨라, 첫 단계니까 시작할 때 빠르지 않게」: 놀이터는 12에서 시작해 1000m까지 17로 */*(c.spd||1)*(P.z-runZ0<150?.85:1)*(P.guide?.55*(P.gSlow==null?1:P.gSlow):1)+(boostOn?12:0); if(P.gustT>0&&!boostOn)P.vz*=1-.2*floatK(); /* v1.56 대표 「빨리 쭉 나가는 느낌 아니라고, 둥실거리는 느낌」→ 바람 타면 잠깐 살짝 느려지며(최대 0.8배) 둥실 뜬 느낌 */ /* v1.55 대표 「바람구역 지나면 높이 뜨는 느낌보다 슝 하고 더 잘 날아가는 느낌」 */
+  P.vz=Math.min(32,(s===0||P.guide?12+5*f:16+2.4*Math.min(s,6)+2*f)) /* v1.75 대표 「놀이터 너무 빨라, 첫 단계니까 시작할 때 빠르지 않게」: 놀이터는 12에서 시작해 1000m까지 17로 */*(c.spd||1)*(P.z-runZ0<150?.85:1)*(P.guide?.55*(P.gSlow==null?1:P.gSlow):1)+(boostOn?12:0); if(P.gustT>0&&!boostOn)P.vz*=1-.2*floatK(); /* v1.56 대표 「빨리 쭉 나가는 느낌 아니라고, 둥실거리는 느낌」→ 바람 타면 잠깐 살짝 느려지며(최대 0.8배) 둥실 뜬 느낌 */ /* v1.55 대표 「바람구역 지나면 높이 뜨는 느낌보다 슝 하고 더 잘 날아가는 느낌」 */
   if(P.bubT>0){P.bubT-=dt;P.vz*=.6;P.inFog=true;}
   if(P.dizzy>0){P.dizzy-=dt;const w=Math.min(1,P.dizzy);P.tx=clamp(P.tx+Math.sin(ts*6.5)*11*dt*w,-XW(P.z),XW(P.z));P.ty=clamp(P.ty+Math.cos(ts*4.7)*6*dt*w,YL,YH);} // v0.51 담배 연기 어지러움
   P.wet=P.inFog&&save.ch!==7?Math.min(1,(P.wet||0)+dt*4):Math.max(0,(P.wet||0)-dt*.4);P.inFog=false; // v0.22 축축함: 수증기 안에서 차오르고 나오면 약 2.5초에 마름
@@ -3604,7 +3625,7 @@ function update(dt,ts){
   P.sx+=(clamp((P.tx-P.x)/2.5,-1,1)-P.sx)*Math.min(1,dt*10);P.sy+=(clamp((P.ty-P.y)/2.5,-1,1)-P.sy)*Math.min(1,dt*10);
   const z0=P.z;P.z+=P.vz*dt;
   // 고도: 가만두면 천천히 내려감, 바람 기둥 안에서는 다시 차오름
-  const sink=(s===0?(12+5*f)/(16+2*f):1)*(save.ch===2?.85:1)*(save.ch===10&&/^(town|alley2)$/.test(STG(s).deco)?.6:1)* /* v1.76 백구 골목대장: 낮은 동네·좁은 골목길에서 고도 천천히 */(.32+.06*Math.min(s,6)+.08*f)*c.glide*(P.z-runZ0<150?.7:1)*(1+.35*P.wet)*(P.bubT>0?2.2:1)/altK(s);
+  const sink=(s===0||P.guide?(12+5*f)/(16+2*f):1)*(save.ch===2?.85:1)*(save.ch===10&&/^(town|alley2)$/.test(STG(s).deco)?.6:1)* /* v1.76 백구 골목대장: 낮은 동네·좁은 골목길에서 고도 천천히 */(.32+.06*Math.min(s,6)+.08*f)*c.glide*(P.z-runZ0<150?.7:1)*(1+.35*P.wet)*(P.bubT>0?2.2:1)/altK(s);
   if(P.inUp){P.alt=Math.min(YH,P.alt+6.5*c.up*dt);} /* v1.56 위로 미는 힘 없앰: 고도 게이지만 채워서 내가 조종한 높이 그대로 */
   else P.alt-=sink*dt;
   if(P.guide){P.alt+=sink*dt*(P.gStop?1:.6);P.alt=Math.max(P.alt,gStep>=3?6.8:3.2);} /* 바람 배운 뒤엔 고도 넉넉히(미끄럼틀 구멍·정글짐 칸 높이까지 올라갈 수 있게) */ /* v1.75 가이드: 고도가 바닥나지 않게 */
@@ -3626,7 +3647,8 @@ function update(dt,ts){
   tutorial(dt);
   // 스테이지 넘어감
   {const S=STG(P.stage);if(S.znames&&stageOf(P.z)===P.stage){const zi=jpZ(P.z);if(zi!==P.zn){if(P.zn!=null){stageBanner(P.stage,S.znames[zi]);SFX.ui();}P.zn=zi;}}} /* v1.68 도쿄 구간이 바뀌면 구간 이름 */
-  const ns=stageOf(P.z);if(ns>P.stage){P.stage=ns;const bonus=20*ns;P.coins+=bonus;const first=!save.stFirst.includes(ns+1)&&!P.stFirst.includes(ns+1);if(first){P.stFirst.push(ns+1);P.starsRun+=20;}stageBanner(ns,'클리어 보너스 +'+bonus+' 🪙'+(first?' · 첫 통과 ★20':''));SFX.stage();P.cheer=Math.max(P.cheer,1.6);
+  if(P.gCross&&P.z>=0){P.gCross=0;GNEG=false;stageBanner(0);bannerT=2.2;mapPeek(0);SFX.stage();P.cheer=Math.max(P.cheer,1.4);}
+  const ns=stageOf(P.z);if(P.z>=0&&ns>P.stage){P.stage=ns;const bonus=20*ns;P.coins+=bonus;const first=!save.stFirst.includes(ns+1)&&!P.stFirst.includes(ns+1);if(first){P.stFirst.push(ns+1);P.starsRun+=20;}stageBanner(ns,'클리어 보너스 +'+bonus+' 🪙'+(first?' · 첫 통과 ★20':''));SFX.stage();P.cheer=Math.max(P.cheer,1.6);
     if(ns+1>save.maxSt){save.maxSt=ns+1;store();newMapOpen(ns);}}
   // 움직이는 장애물
   for(const o of items)if(o.upd&&!o.frz&&o.zMin-60<P.z){try{o.upd(ts,dt);}catch(e){o.upd=null;loopErr(e,o.name);}} /* v1.69 대표 「게임하다 완전히 멈춰」: 장애물 하나가 오류 나도 게임 전체가 멈추지 않게(그 장애물 움직임만 멈춤) */
@@ -3700,23 +3722,28 @@ const gUp=()=>save.invY?'d':'u';
 const PG_H=10,GY_H=9.5,SL_X0=0,GY_X0=0,SL_HX=SL_X0-.12*PG_H*321/380,SL_HY=.48*PG_H,GY_HX=GY_X0+.035*GY_H*434/380,GY_HY=.525*GY_H,SL_SX=(PG_H*321/380/2+7)/2,GY_SX=(GY_H*434/380/2+7)/2; /* v1.75 대표 「가이드 때 한가운데」: 길 한가운데, 양옆이 옆길 */
 const gObs=n=>items.find(q=>q.name===n&&q.zMin>P.z);
 const G_STEPS=[ /* 장애물 앞 18m에서 멈춤(모두 같은 거리 → 같은 크기로 보임). go: 점선 화살표로 갈 곳(먹을 것·피할 곳) [x,y,z,이름표] */
- {d:10,stop:1,img:'🪙',t:'동전을 모아요',h:'손가락으로 화면을 <b>끌어서</b> 조종해요.<br><b>동전</b>을 모으면 <b>비행기</b>랑 <b>캐릭터</b>를 살 수 있어요!'},
- {d:34,stop:1,low:1,alt:1,img:'wind',t:'바람을 타요',h:'비행기는 조금씩 내려가요. 왼쪽 <b>고도</b>가 바닥나면 <b>떨어져요!</b><br>이 <b>바람</b>을 타면 <b>고도</b>가 쭉 올라가요'},
- {d:66,h:'높이 올라가서 위쪽 <b>동전</b>도 먹어 봐요'},
- {d:90,stop:1,img:'☁️',t:'구름은 피해요',h:'<b>구름</b> 속에 들어가면 앞이 뿌옇고<br>조종이 둔해져요. 옆으로 피해요'},
- {d:124,stop:1,img:'⚽',t:'통통 튀는 공',h:'<b>공</b>이 통통 튀며 왔다 갔다 해요.<br>공이 없는 <b>옆</b>으로 피해요'},
- {d:167,stop:1,sand:1,img:'art/pg_throw',t:'흙 던지는 아이',h:'아이들이 <b>흙</b>을 던져요!<br>웅크리면 곧 던져요. 날아오는 흙을 피해요'},
- {d:192,stop:1,img:'pg/swing',t:'그네',h:'<b>그네</b> 기둥에 부딪히지 않게<br>기둥 <b>사이</b>로 지나가요'},
- {d:226,stop:1,img:'pg/seesaw',t:'시소',h:'<b>시소</b>가 오르내려요.<br><b>위</b>로 넘어가요'},
+ /* v1.84 대표 「카트라이더 가이드처럼 친절하게」: 코치가 말하듯 쉬운 말로 */
+ {d:10,stop:1,img:'🪙',t:'동전을 모아 봐요',h:'안녕! 나랑 같이 날아 봐요 😊<br>화면을 <b>누른 채 끌면</b> 비행기가 따라와요.<br><b>동전</b>을 모으면 새 <b>비행기</b>랑 <b>캐릭터</b>를 살 수 있어요!'},
+ {d:34,stop:1,low:1,alt:1,img:'wind',t:'바람을 타 봐요',h:'비행기는 조금씩 내려가요. 왼쪽 <b>고도</b>가 바닥나면 <b>떨어져요!</b><br>앞에 있는 <b>바람</b> 속으로 쏙 들어가 봐요. 고도가 쭉 차올라요 🌬️'},
+ {d:66,h:'좋아요! 높이 올라가서 위쪽 <b>동전</b>도 먹어 봐요'},
+ {d:90,stop:1,img:'☁️',t:'구름은 비켜 가요',h:'<b>구름</b> 속은 앞이 뿌옇고 조종이 둔해져요.<br><b>옆으로</b> 살짝 비켜 가 볼까요?'},
+ {d:124,stop:1,img:'⚽',t:'통통 튀는 공',h:'<b>공</b>이 통통 튀면서 왔다 갔다 해요.<br>공이 없는 <b>쪽</b>을 잘 보고 피해요!'},
+ {d:167,stop:1,sand:1,img:'art/pg_throw',t:'흙 던지는 아이',h:'앗, 아이들이 <b>흙</b>을 던져요!<br>웅크리면 곧 던지니까 <b>점선</b> 쪽으로 피해요'},
+ {d:192,stop:1,img:'pg/swing',t:'그네',h:'<b>그네</b> 기둥에 부딪히면 안 돼요.<br>기둥 <b>사이</b>로 쏙 지나가 봐요'},
+ {d:226,stop:1,img:'pg/seesaw',t:'시소',h:'<b>시소</b>가 오르락내리락해요.<br><b>위</b>로 훌쩍 넘어가요!'},
  {d:262,stop:1,img:'pg/slide',t:'미끄럼틀',h:'반짝이는 <b>동그라미</b>(구멍)로 쏙 통과해도 되고<br><b>옆</b>으로 지나가도 돼요!'},
- {d:300,stop:1,img:'pg/gym',t:'정글짐',h:'반짝이는 <b>동그라미</b>(칸 사이)로 쏙 통과해도 되고<br><b>옆</b>으로 지나가도 돼요! 기둥은 조심'},
- {d:338,stop:1,img:'pg/horse',t:'흔들말 지그재그',h:'<b>흔들말</b>이 양쪽에서 번갈아 나와요.<br>동전을 따라 왔다 갔다 피해요!'},
- {d:410,h:'잘했어요! 🎉<br>이제 <b>진짜 게임</b>을 시작해요',end:1}];
+ {d:300,stop:1,img:'pg/gym',t:'정글짐',h:'반짝이는 <b>동그라미</b>(칸 사이)로 통과해도 되고<br><b>옆</b>으로 가도 돼요. <b>기둥</b>만 조심!'},
+ {d:338,stop:1,img:'pg/horse',t:'흔들말 지그재그',h:'<b>흔들말</b>이 양쪽에서 번갈아 나와요.<br><b>동전</b>을 따라 왼쪽, 오른쪽 왔다 갔다!'},
+ {d:410,h:'최고예요! 🎉<br>이제 <b>진짜 비행</b>을 시작해요',end:1}];
+let G_N=0;G_STEPS.forEach((st,i)=>{if(st.stop){st.mi=++G_N;st.ok=G_STEPS[i+1].d-4;}}); /* 미션 번호, 다음 단계 4m 앞 = 장애물을 다 지난 곳 → 안 부딪혔으면 「미션 성공!」 */
+function gStamp(){const e=$('gOK');e.classList.remove('on');void e.offsetWidth;e.classList.add('on');SFX.ui();}
+function gType(el,html){el.innerHTML=html;let k=0;const w=n=>{for(const c of[...n.childNodes]){if(c.nodeType===3){const f=document.createDocumentFragment();for(const wd of c.textContent.split(/(\s+)/)){if(!wd)continue;if(/^\s+$/.test(wd)){f.append(wd);continue;}const W=document.createElement('span');W.style.whiteSpace='nowrap';for(const ch of wd){const sp=document.createElement('span');sp.className='tw';sp.style.animationDelay=Math.min(1.1,k++*.028)+'s';sp.textContent=ch;W.append(sp);}f.append(W);}c.replaceWith(f);}else w(c);}};w(el);} /* 글자가 또르르 나오는 말풍선 */
 /* v1.75 대표 「점선 화살표로 피하는 곳을 다 가르쳐 주자, 먹는 것도」: 멈출 때마다 비행기에서 갈 곳까지 흘러가는 점선(여러 갈래 가능) */
 function gTargets(L){P.gPath=P.gPath||[];P.gPB=[];for(const [x,y,z,lb] of L){if(lb){P.gPath.push(gTag(lb,x,y+1.7,z,'#2f86e6',lb.length>4?4.2:3));gRing(x,y,z,.6);P.gPath.push(items[items.length-1]);}P.gPB.push([x,y,z]);}gPathDraw(P.gPB);}
 function gCard(st){const e=$('gCard');if(!st){e.className='';return;}
-  e.querySelector('.gh').textContent=st.t;e.querySelector('.gt').innerHTML=st.h;const im=e.querySelector('.gi');im.innerHTML='';if(st.img==='wind'){const w=document.createElement('img');w.src=WICON.image.toDataURL();w.className='gw';im.append(w);}else if(st.img==='🪙'){const w=document.createElement('img');w.src=COINT.image.toDataURL();w.style.cssText='width:60px;height:60px';im.append(w);} /* v1.75 대표 「동전 표시가 우리 동전이랑 달라」: 게임 동전 그림 그대로 */else im.append(thumb(st.img,64));e.className='on';}
-function gGo(){if(!P||!P.gStop||P.gStopT<.45||(P.gStop.sand&&!P.gShown))return;P.gStop=null;if(P.gFrz){P.gFrz.frz=false;P.gFrz=null;}P.gPB=null;gPathDraw(null);$('gAlt').classList.remove('on');if(P.gPath){for(const q of P.gPath){scene.remove(q.m);if(q.dispose)q.dispose();const i=items.indexOf(q);if(i>=0)items.splice(i,1);}P.gPath=null;}gCard('');guideHand('');SFX.ui();}
+  e.querySelector('.gn').textContent='미션 '+st.mi+'/'+G_N;e.querySelector('.gdots').innerHTML=G_STEPS.filter(q=>q.stop).map(q=>'<i class="'+(q.mi<st.mi?'on':q.mi===st.mi?'now':'')+'"></i>').join('');
+  e.querySelector('.gh').textContent=st.t;gType(e.querySelector('.gt'),st.h);const im=e.querySelector('.gi');im.innerHTML='';if(st.img==='wind'){const w=document.createElement('img');w.src=WICON.image.toDataURL();w.className='gw';im.append(w);}else if(st.img==='🪙'){const w=document.createElement('img');w.src=COINT.image.toDataURL();w.style.cssText='width:46px;height:46px';im.append(w);} /* v1.75 대표 「동전 표시가 우리 동전이랑 달라」: 게임 동전 그림 그대로 */else im.append(thumb(st.img,46));e.className='on';}
+function gGo(){if(!P||!P.gStop||P.gStopT<.45||(P.gStop.sand&&!P.gShown))return;P.gChk={d:P.gStop.ok,miss:0};P.gStop=null;if(P.gFrz){P.gFrz.frz=false;P.gFrz=null;}P.gPB=null;gPathDraw(null);$('gAlt').classList.remove('on');if(P.gPath){for(const q of P.gPath){scene.remove(q.m);if(q.dispose)q.dispose();const i=items.indexOf(q);if(i>=0)items.splice(i,1);}P.gPath=null;}gCard('');guideHand('');SFX.ui();}
 addEventListener('pointerdown',e=>{if(P&&P.guide&&state==='play'&&!(e.target&&e.target.id==='gSkip'))gGo();},true);
 addEventListener('keydown',e=>{if(P&&P.guide&&(e.code==='Space'||e.code==='Enter'))gGo();});
 
@@ -3761,12 +3788,24 @@ function gPathDraw(L){const sv=$('gPath');if(!L||!L.length){sv.classList.remove(
 function gSandWait(){const o=items.find(q=>q.name==='흙장난');if(!o)return true;const up=o.sph.filter(c=>c.msg==='흙 덩어리'&&c.y>3.6);if(!up.length)return false;
   o.frz=true;P.gFrz=o;const cx=o.boxes[0].x,ax=up.reduce((a,c)=>a+c.x,0)/up.length,tx=cx+(ax>cx?-1.8:1.8); /* 던지는 아이는 바깥쪽으로만 던짐 → 두 아이 사이 안쪽, 지금 던진 아이 반대편이 빈 곳 */
   gTargets([[tx,4.4,o.boxes[0].z,'여기로 피해요']]);return true;}
-function guideStart(){start(0);items.forEach(o=>{scene.remove(o.m);if(o.dispose)o.dispose();});items=[];
-  P.guide=1;P.gSlow=1;P.gStop=null;document.body.classList.add('gd');P.tut=3;P.skG=-1;P.momT=0;gStep=0;gEndT=0;guideBuild(runZ0);$('gSkip').hidden=false;
-  stageBanner(0,'연습 가이드 · 천천히 따라 해 봐요');bannerT=1.6;}
+/* v1.84 대표 「가이드는 놀이터로, 끝나면 (건너뛰기 안 누르면) 자연스럽게 첫 스테이지로」: 가이드는 놀이터 맵 풍경에서, 끝나면 start(0)=낮은 동네 */
+const PG_ST=Math.max(0,STAGES.findIndex(st=>st.deco==='park'));
+const G_LEN=470; /* 가이드 끝(410m) 뒤 약 60m 더 놀이터를 날다가 낮은 동네로 */
+function guideStart(){start(0);GNEG=true;items.forEach(o=>{scene.remove(o.m);if(o.dispose)o.dispose();});items=[];
+  for(const [,g] of chunks)scene.remove(g);chunks.clear();
+  P.z=-G_LEN;runZ0=P.z;genZ=150;windZ=90;fogLastZ=0;thruNext=rnd(300,500);pinchNext=rnd(350,500);moonLast=-1;
+  camera.position.set(0,7,P.z-8);updateChunks(P.z);{const S=STG(PG_ST);skyNow.setHex(S.sky);scene.fog.color.copy(skyNow);hemi.intensity=.95*S.light;}
+  P.guide=1;P.gSlow=1;P.gStop=null;P.gChk=null;P.gCross=0;document.body.classList.add('gd');P.tut=3;P.skG=-1;P.momT=0;gStep=0;gEndT=0;guideBuild(runZ0);$('gSkip').hidden=false;
+  stageBanner(PG_ST,'연습 가이드 · 천천히 따라 해 봐요');$('bnSt').textContent='연습';bannerT=1.6;}
+/* 가이드 끝: 다시 시작하지 않고 그대로 앞으로 → z=0에서 낮은 동네(STAGE 1) 배너 + 작은 포스터 */
+function guideCont(){guideFin();P.guide=0;P.gSlow=null;P.tut=3;hideHint();runZ0=0;P.gCross=1;for(let cz=75;cz<145;cz+=23)coinLine(cz);}
+/* v1.84 대표 「맵 화면(포스터) 잠깐, 비행에 방해되지 않을 정도로」: 오른쪽 위 작은 카드가 3초쯤 */
+function mapPeek(s){const e=$('mapPeek'),S=STG(s);if(!e||!S.card)return;e.querySelector('img').src=S.card;e.querySelector('b').textContent='STAGE '+(s+1);e.querySelector('span').textContent=stageName(s);
+  e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(mapPeek.t);mapPeek.t=setTimeout(()=>e.classList.remove('on'),3400);}
 function guideHand(a){const e=$('gHand');e.className=a?'g'+a:'';}
 function guideFin(){$('gSkip').hidden=true;gPathDraw(null);$('gAlt').classList.remove('on');gCard('');document.body.classList.remove('gd');guideHand('');save.guideDone=1;save.tutDone=1;store();}
 function guideUpd(dt){const d=P.z-runZ0;
+  if(P.gChk&&d>=P.gChk.d){if(!P.gChk.miss)gStamp();P.gChk=null;}
   if(P.gPB)gPathDraw(P.gPB);
   if(P.gStop){if(P.gStop.sand&&!P.gShown){if(gSandWait()){P.gShown=1;P.gStopT=0;gCard(P.gStop);guideHand('t');SFX.ui();}}else P.gStopT+=dt;}
   P.gSlow+=((P.gStop?0:1)-P.gSlow)*Math.min(1,dt*(P.gStop?6:2.5));
@@ -3776,9 +3815,9 @@ function guideUpd(dt){const d=P.z-runZ0;
     if(st.stop){hideHint();P.gStop=st;P.gStopT=0;P.gShown=0;if(!st.sand){gCard(st);guideHand('t');SFX.ui();if(st.go)gTargets(st.go());/* v1.75 대표 「화살표 하지 말자」 → 단계별 점선은 끄고, 「사이 OK는 화살표 점선으로」만 켬(go) */}if(st.alt)$('gAlt').classList.add('on');}
     else{showHint(st.h);}
     if(st.end){gEndT=2.6;SFX.stage();P.cheer=1.6;}}
-  if(gEndT>0){gEndT-=dt;if(gEndT<=0){guideFin();P.tut=3;hideHint();start(0);}}}
+  if(gEndT>0){gEndT-=dt;if(gEndT<=0)guideCont();}}
 function nudge(dx,dy){P.tx=clamp(P.tx+dx,-XW(P.z),XW(P.z));P.ty+=dy;if(drag){drag.tx+=dx;drag.ty+=dy;}}
-function crash(why,full){if(P.guide){P.inv=1.6;P.shake=.3;P.alt=Math.max(P.alt,5);if(P.y<1){P.y=P.ty=3.5;}comboEnd();popup('괜찮아요! 다시 피해 봐요',1);SFX.shield();return;} /* v1.75 가이드에선 부딪혀도 끝나지 않음 */state='crash';P.momT=0;{const h=$('momHand'),o=$('momOpen');if(h)h.style.opacity=0;if(o)o.style.opacity=0;}release();P.why=full||(why+'에 부딪혔어요');P.cvy=4;P.ct=0;P.shake=.5;SFX.crash();try{navigator.vibrate&&navigator.vibrate(140)}catch(e){}}
+function crash(why,full){if(P.guide){if(P.gChk)P.gChk.miss=1;P.inv=1.6;P.shake=.3;P.alt=Math.max(P.alt,5);if(P.y<1){P.y=P.ty=3.5;}comboEnd();popup('괜찮아요! 다시 피해 봐요',1);SFX.shield();return;} /* v1.75 가이드에선 부딪혀도 끝나지 않음 */state='crash';P.momT=0;{const h=$('momHand'),o=$('momOpen');if(h)h.style.opacity=0;if(o)o.style.opacity=0;}release();P.why=full||(why+'에 부딪혔어요');P.cvy=4;P.ct=0;P.shake=.5;SFX.crash();try{navigator.vibrate&&navigator.vibrate(140)}catch(e){}}
 function crashUpdate(dt){if(!(dt>0))return;P.ct+=dt;P.vz*=Math.pow(.12,dt);P.z+=P.vz*dt;P.cvy-=18*dt;P.y=Math.max(.35,P.y+P.cvy*dt);P.spin+=dt*9;if(P.ct>.9)end();}
 /* v1.12 대표 「게임할 때 글씨 계속 나오는 거 불편해, 처음 한 번이면 족해」: 알림·설명 글씨는 이 폰에서 처음 한 번만(소리는 그대로) */
 function seenOnce(k){save.txt=save.txt||{};if(save.txt[k])return false;save.txt[k]=1;store();return true;}
@@ -3847,15 +3886,16 @@ function place(ts,dt){
 // ---------- HUD ----------
 let lastHud=0;
 function hud(t){if(t-lastHud<80)return;lastHud=t;const s=P.stage;
-  $('hDist').textContent=Math.floor(P.z);$('hCoin').textContent=P.coins;$('hShield').textContent=P.shield>0?' 🛡️'+P.shield:'';
+  $('hDist').textContent=Math.floor(P.guide?P.z-runZ0:Math.max(0,P.z));$('hCoin').textContent=P.coins;$('hShield').textContent=P.shield>0?' 🛡️'+P.shield:'';
   $('altFill').style.height=clamp(P.alt/YH,0,1)*100+'%';$('altFill').style.background=P.alt<2.6?'var(--accent)':'var(--ok)';$('altMe').style.bottom=clamp(P.y/YH,0,1)*100+'%';
-  $('stLbl').textContent='STAGE '+(s+1)+' · '+stageName(s);{const q=clamp((P.z-stStart(s))/stLen(s),0,1);$('stFill').style.width='calc((100% - 28px)*'+q.toFixed(4)+')';$('stPl').style.left='calc(12px + (100% - 28px)*'+q.toFixed(4)+')';}
+  $('stLbl').textContent=P.guide?'연습 가이드 · '+stageName(PG_ST):'STAGE '+(s+1)+' · '+stageName(s);{const q=clamp((P.z-stStart(s))/stLen(s),0,1);$('stFill').style.width='calc((100% - 28px)*'+q.toFixed(4)+')';$('stPl').style.left='calc(12px + (100% - 28px)*'+q.toFixed(4)+')';}
   const bb=$('stBest');if(save.best>0&&stageOf(save.best)===s){bb.style.display='block';bb.style.left='calc(12px + (100% - 28px)*'+clamp((save.best-stStart(s))/stLen(s),0,1).toFixed(4)+')';}else bb.style.display='none';
   if(save.best>0&&!P.passed&&P.z>save.best&&bannerT<=0){P.passed=true;popup('신기록 돌파!');}
   const ni=nextCraft();if(ni!==null&&!P.buyTold&&bannerT<=0&&popT<=0&&save.coins+P.coins>=CRAFTS[ni].cost){P.buyTold=true;popup('새 비행기를 살 수 있어요! ✈');SFX.stage();}}
 
 // ---------- 화면 ----------
 const PLAY_UI=['hud','boost','dashInfo','altWrap','combo'];
+window.pfMenu=()=>state==='menu'; /* v1.84 새 판 자동 확인(출시용 끝 스크립트)이 처음 화면일 때만 새로고침하려고 봄 */
 function show(id){['menu','hangar','over','chars','guide','settings'].forEach(k=>$(k).hidden=k!==id);PLAY_UI.forEach(k=>$(k).hidden=id!==null);if(id!==null)$('hint').hidden=true;window.devSync&&devSync();}
 /* v1.66 맵 고르기: 연 맵은 골라서 출발(2단계부터는 지금처럼 코인 50×(단계-1)), 안 연 맵은 잠금 */
 let pickN=1;
@@ -3912,7 +3952,7 @@ function fillShop(id,msg){const box=$(id),i=nextCraft();box.innerHTML='';
       if(model)scene.remove(model);model=makeModel(save.sel);scene.add(model);P.cheer=1.5;
       $('mCoins').textContent=fmtN(save.coins);$('mCraft').textContent=c.name;if(state==='menu')mapPick(pickN);contBtn($('bCont2'));fillShop(id,'「'+c.name+'」 장착! ✈');};
     box.append(b);}}
-function start(s0){audioInit();document.body.classList.remove('gd');{const g=$('gSkip');if(g)g.hidden=true;const h=$('gHand');if(h)h.className='';const q=$('gCard');if(q)q.className='';const gp=$('gPath');if(gp)gp.classList.remove('on');}reset(s0,true);P.t0=performance.now();runStartSt=s0+1;state='play';drag=null;tapOK=false;show(null);P.sk=skOf(save.sel);P.fN=P.sk.fn||0;P.dN=P.sk.d||0;P.fT=0;P.dT=0;skUI='';$('skfx').className='';P.boost=P.fN?'ready':'none';P.skCd=0;P.dashT=0;P.skUsed=0;P.skShown=0;P.combo=0;P.comboT=0;P.comboMax=0;P.magT=0;$('combo').hidden=true;P.skG=(P.fN||P.dN)&&((save.skSeen||{})[save.sel]||0)<1?0:-1;updSkillUI(); // v0.29: 대표님 "부스터는 10번째 비행기부터"
+function start(s0){audioInit();GNEG=false;document.body.classList.remove('gd');{const g=$('gSkip');if(g)g.hidden=true;const h=$('gHand');if(h)h.className='';const q=$('gCard');if(q)q.className='';const gp=$('gPath');if(gp)gp.classList.remove('on');}reset(s0,true);P.t0=performance.now();runStartSt=s0+1;state='play';drag=null;tapOK=false;show(null);P.sk=skOf(save.sel);P.fN=P.sk.fn||0;P.dN=P.sk.d||0;P.fT=0;P.dT=0;skUI='';$('skfx').className='';P.boost=P.fN?'ready':'none';P.skCd=0;P.dashT=0;P.skUsed=0;P.skShown=0;P.combo=0;P.comboT=0;P.comboMax=0;P.magT=0;$('combo').hidden=true;P.skG=(P.fN||P.dN)&&((save.skSeen||{})[save.sel]||0)<1?0:-1;updSkillUI(); // v0.29: 대표님 "부스터는 10번째 비행기부터"
   $('hint').hidden=true;P.tut=save.tutDone?3:0;P.tutT=1.6;{const ni=nextCraft();P.buyTold=ni===null||save.coins>=CRAFTS[ni].cost;}
   P.bounced=0;P.hamAcc=0;P.momT=save.ch===1?.01:0;P.gmEnd=save.ch===13?0:1;{const h=$('momHand'),o=$('momOpen');if(h)h.style.opacity=0;if(o)o.style.opacity=0;}P.momB=0;if(save.ch===10)P.shield+=1;if(save.ch===13)P.shield+=3; /* v1.76 대표: 판다·여우 방패 뺌, 백구 방패 1개, 구미호 3개 */ /* v1.76 대표 「구미호만 방패 3개」 */
   stageBanner(s0,(s0>0?'여기서부터 이어해요!':STG(s0).sub)+(P.shield>0?' · 🛡️ 방패 '+P.shield+'개':''));bannerT=1.8;SFX.ui();}
@@ -4060,10 +4100,11 @@ function charThumb(i){if(THUMB[i])return THUMB[i];
   PREV.sc.add(pl.g);PREV.r.render(PREV.sc,PREV.cm);PREV.sc.remove(pl.g);
   const cv=document.createElement('canvas');cv.width=168;cv.height=168;cv.getContext('2d').drawImage(PREV.r.domElement,0,0);return THUMB[i]=cv;}
 // v0.34: 대표님 "캐릭터들이 이상해 · 입어는 볼 수 있게, 잠금 풀기 전엔 못 쓰게" → 캐릭터 화면을 GPT 그림으로. 누르면 입혀 보기, '입기'는 잠금 푼 것만
-const OUTFITS=[{name:'기본 비행모자',dir:'00_basic',open:1},{name:'가죽 항공 점퍼',dir:'01_leather',star:100},{name:'기장 제복',dir:'02_captain',star:200},{name:'악단 제복',dir:'03_band',star:300},{name:'해군 정복',dir:'04_navy',star:400},
-  {name:'비밀 의상',dir:'05_secret_coat',secret:1},{name:'왕',dir:'06_king',ev:'한글날'},{name:'교복',dir:'07_school',star:100},{name:'한복',dir:'08_hanbok',ev:'명절'},{name:'축구 (홈)',dir:'09_soccer_home',ev:'월드컵'},{name:'축구 (원정)',dir:'09b_soccer_away',ev:'월드컵'},
-  {name:'국군',dir:'10_soldier',ev:'국군의 날'},{name:'광복절 만세',dir:'11_independence',ev:'광복절'}]; // v0.35: 상시 옷 별 값(★), ev=기념일 이벤트 한정(색깔 별, 다음 단계) // 확정 6벌 + 새 의상(가격은 대표님께 여쭤 정함). 비밀 의상(검은 장코트+흰 머리띠)은 목표 달성으로만
-const ACC_STAR=50;const ACC_NAME=['물고기','큐피드 활','천사 날개','비치볼','연잎','대나무','조개','지도','단풍잎','달걀 껍데기','뼈다귀','해바라기씨','곶감','여우 구슬']; /* v1.61 대표 「오케이」 */ // CHARS 순서
+/* v1.84 대표 「기본 캐릭터들 모자 다 벗겨, 모자도 아이템으로 사야」: 기본(0번)=모자 없는 모습(00_nohat), 비행모자(예전 기본 그림 00_basic)는 맨 끝에 ★50 의상 — 0번 자리는 그대로라 저장된 번호가 안 밀림 */
+const OUTFITS=[{name:'기본',dir:'00_nohat',open:1},{name:'가죽 항공 점퍼',dir:'01_leather',star:150},{name:'기장 제복',dir:'02_captain',star:300},{name:'악단 제복',dir:'03_band',star:450},{name:'해군 정복',dir:'04_navy',star:600},
+  {name:'비밀 의상',dir:'05_secret_coat',secret:1},{name:'왕',dir:'06_king',ev:'한글날'},{name:'교복',dir:'07_school',star:150},{name:'한복',dir:'08_hanbok',ev:'명절'},{name:'축구 (홈)',dir:'09_soccer_home',ev:'월드컵'},{name:'축구 (원정)',dir:'09b_soccer_away',ev:'월드컵'},
+  {name:'국군',dir:'10_soldier',ev:'국군의 날'},{name:'광복절 만세',dir:'11_independence',ev:'광복절'},{name:'비행모자',dir:'00_basic',star:50}]; // v0.35: 상시 옷 별 값(★), ev=기념일 이벤트 한정(색깔 별, 다음 단계) // 확정 6벌 + 새 의상(가격은 대표님께 여쭤 정함). 비밀 의상(검은 장코트+흰 머리띠)은 목표 달성으로만
+/* v1.84 대표 「의상을 너무 빨리 얻는 거 아니야」→ 2번: 의상 별 값 올림(가죽·교복 150, 기장 300, 악단 450, 해군 600 = 다 모으는 데 약 한 달) */const ACC_STAR=50;const ACC_NAME=['물고기','큐피드 활','천사 날개','비치볼','연잎','대나무','조개','지도','단풍잎','달걀 껍데기','뼈다귀','해바라기씨','곶감','여우 구슬']; /* v1.61 대표 「오케이」 */ // CHARS 순서
 if(!Array.isArray(save.outOwned))save.outOwned=[];if(!Array.isArray(save.accOwned))save.accOwned=[];
 const outOwned=i=>!!(OUTFITS[i]&&(OUTFITS[i].open||save.outOwned.includes(i)));
 const accOwned=ci=>save.accOwned.includes(ci);
@@ -4074,7 +4115,7 @@ const accSrc=ci=>'char/acc_only/'+ART_FILE[ci]+'.png';
 // 소품 자리(서 있는 그림 270px 기준 px): [소품 높이, 서 있을 때 발끝에서 소품 가운데까지, 좌우, 앉았을 때 바닥에서 소품 가운데까지] — 대표님 확인(11/24): 어깨 아래 등 가운데, 앉아도 엉덩이에 안 닿게, 너무 작지 않게
 const ACC_POS={tori:[120,112,8,102],sora:[100,115,0,102],penguin:[110,110,0,100],seal:[120,108,0,98],duck:[115,108,0,98],panda:[125,110,0,100],otter:[115,108,0,98],owl:[110,106,0,96],fox:[145,110,0,100],chick:[115,106,0,96],dog:[118,106,0,96],hamster:[105,100,0,90],tiger:[115,106,0,96],gumiho:[100,110,0,100]};
 // v0.37: 대표님 "앉아서 비행기를 양손으로 잡고 있어야지" → 날 때는 앉은 그림(sit_<의상>). 앉은 그림이 아직 없는 의상은 그 의상의 서 있는 그림
-const SIT_DIRS=['00_basic','01_leather','02_captain','03_band','04_navy','05_secret_coat','06_king','07_school','08_hanbok','09_soccer_home','09b_soccer_away','10_soldier','11_independence']; // v0.38: 의상 13벌+등 소품 앉은 그림 모두 받음
+const SIT_DIRS=['00_nohat','00_basic','01_leather','02_captain','03_band','04_navy','05_secret_coat','06_king','07_school','08_hanbok','09_soccer_home','09b_soccer_away','10_soldier','11_independence']; // v0.38: 의상 13벌+등 소품 앉은 그림 모두 받음
 const pilotDir=()=>{const d=OUTFITS[save.outfit].dir;return SIT_DIRS.includes(d)?'seat_'+d:d;};
 let VIEW={ch:0,out:0,acc:0,back:false};
 // v0.36: 대표님 "캐릭터별로 왜 크기가 달라" → 그림을 칸에 맞춰 줄이지 않고 모두 같은 배율(가장 높은 그림 371px 기준)로, 발끝을 맞춤
@@ -4162,3 +4203,4 @@ reset(0,false);menu();requestAnimationFrame(loop);
 </script>
 
 <script>/* 오프라인 파일 등록(출시용에만 들어감) */if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<script>/* 새 판 자동 확인(출시용에만 들어감) */(()=>{const CUR='paperflight-1.84';let nv=null;const chk=()=>{if(document.hidden||!('serviceWorker' in navigator))return;fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const CACHE = '([^']+)'/);if(m&&m[1]!==CUR){nv=m[1];navigator.serviceWorker.getRegistration().then(g=>g&&g.update()).catch(()=>{});go();}}).catch(()=>{});};const go=()=>{if(!nv)return;let tried='';try{tried=sessionStorage.getItem('pfUpd')||'';}catch(e){}if(tried===nv)return;if(!window.pfMenu||!window.pfMenu()){setTimeout(go,4000);return;}try{sessionStorage.setItem('pfUpd',nv);}catch(e){}location.reload();};document.addEventListener('visibilitychange',chk);addEventListener('pageshow',chk);setInterval(chk,180000);setTimeout(chk,5000);})();</script>
