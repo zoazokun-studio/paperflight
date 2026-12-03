@@ -430,7 +430,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
       <li>동전으로 <b>새 비행기</b>를 사요</li>
     </ul></details>
     <p class="hintc" id="mAvg"></p>
-    <p class="hintc">v1.82 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
+    <p class="hintc">v1.83 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
   </div>
 </div>
 
@@ -684,7 +684,7 @@ const stageName=s=>s<STAGES.length?STAGES[s].name:STAGES[STAGES.length-1].name+'
 const stLen=s=>STG(s).len||1000;
 function stStart(s){let z=0;for(let i=0;i<s;i++)z+=stLen(i);return z;}
 const stageOf=z=>{let s=0,acc=0;if(!(z>0))return 0;while(s<400&&z>=acc+stLen(s)){acc+=stLen(s);s++;}return s;};
-const FREE_ST=STAGES.length, /* 12/03 대표 「내가 테스트하긴 힘드니까 전 맵 열어서 다른 사람들이 테스트할 수 있게」: 테스트 기간엔 전 맵 처음부터 열림·코인 0. 정식 출시 땐 1로 되돌리기 */contCost=n=>n<=FREE_ST?0:50*(n-1); /* 12/03 대표 「낮은 동네까지」「테스터 출시판에」: 놀이터를 안 깨도 2번 맵(낮은 동네)까지 처음부터 고를 수 있고 코인도 안 듦 */
+const FREE_ST=STAGES.findIndex(st=>st.name==='좁은 골목길')+1, /* 12/03 대표 「좁은 골목길까지 열고 좁은 골목길 깨면 다음 스테이지로 넘어가게 하자 테스터들」: 테스트 기간엔 한국 맵 11개(좁은 골목길까지) 처음부터 열림·코인 0, 나라맵은 깨야 열림. 정식 출시 땐 1로 되돌리기 */contCost=n=>n<=FREE_ST?0:50*(n-1); /* 12/03 대표 「낮은 동네까지」「테스터 출시판에」: 놀이터를 안 깨도 2번 맵(낮은 동네)까지 처음부터 고를 수 있고 코인도 안 듦 */
 
 // ---------- 소리 (Web Audio, 파일 없음) ----------
 let AC=null,windG=null,NOISE=null;
@@ -3081,7 +3081,7 @@ function decoPlaza(g,z0,mid,P0){if(P0.deco==='sydney'){mesh(BOXG,0xe8d49a,0,.012
   mesh(BOXG,0xbfb3a0,0,.01,mid,18.4,.02,CH,g);for(let z=z0+1,r=0;z<z0+CH;z+=2.6,r++)for(let x=-7.8;x<8;x+=3.2)mesh(BOX,0xa89880,x+(r%2)*1.6,.025,z,1.4,.01,1.1,g);
   for(const sx of[-1,1]){mesh(BOXG,0x9aa07a,sx*24,.02,mid,30,.02,CH,g);for(let z=z0+4;z<z0+CH;z+=10){mesh(CYL,0x5a2a1e,sx*9.4,2.2,z,.16,4.4,.16,g);mesh(SPH,glowM(0xff4a3a),sx*9.4,4.6,z,.7,.8,.7,g);}for(let i=0;i<3;i++)tree(g,sx*rnd(12,22),z0+rnd(3,CH-3),rnd(6,8),'art/t_cherry');}}
 let moonLast=-1;function zoneBound(z){const s=stageOf(z+1),S=STG(s);if(!S.zseq)return null;let a=stStart(s);for(const[k,n]of S.zseq){if(z<a+n)return{k,end:a+n};a+=n;}return null;}
-const HOLE={},HOLE_ZONE={tokyo:[1],shanghai:[],jeju:[0],nyc:[1],sydney:[2]};
+const HOLE={},HOLE_ZONE={tokyo:[1],shanghai:[],jeju:[0],nyc:[1],sydney:[2]};for(const k in HOLE_SPEC)if(HOLE_ZONE[k])HOLE[k]=(z,L,X)=>bThru(pick([HOLE_SPEC[k]].concat(HOLE_ALT[k]||[])),z,L,X); /* 12/03 대표 「아치 넣어서 올려서 주자」: 출시판에도 넣음 */
 /* 12/03 대표 「건물들 구역 한가운데 있는 건 말이 안 되니까 그 구역은 피하자」: 건물이 늘어선 거리는 빼고 탁 트인 구역에만
    도쿄 신사 앞 / 상하이 예원·와이탄 / 제주 귤밭·유채꽃밭·해녀 바닷가·오름·돌문화공원·밤바다 / 파리 에펠탑 공원·센강 / 뉴욕 센트럴파크·여신상 항구 / 시드니 오페라 항구·본다이·달링하버·식물원 */
 const THRU_ZONE={tokyo:[1],shanghai:[0,2],jeju:[0,1,2,3,5,7],paris:[],nyc:[],sydney:[0,2,3,5]}; /* 12/03 대표 사진 「이 구조물(파리 헌책방 부스)은 그냥 빼」 */
