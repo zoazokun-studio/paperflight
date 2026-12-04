@@ -257,6 +257,8 @@ h2.sec{font-size:18px;margin:2px 0 0}
 .ofit b{font-family:var(--display);font-weight:400;font-size:11.5px;line-height:1.15;word-break:keep-all}
 .card button.ofit.lock{background:#ecebef;color:var(--mute)}
 .ofit .lk{position:absolute;top:2px;right:3px;font-size:14px}
+/* v1.85 12/04 대표 「자물쇠도 너무 작아, 탕탕특공대처럼」: 흰 자물쇠+굵은 남색 테두리를 크게, 칸 오른쪽 위 모서리에 반쯤 걸치게 */
+#chars .ofit .lk{top:-9px;right:-8px;width:30px;height:34px;font-size:0;z-index:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 34'%3E%3Cpath d='M8.5 15V10.5a6.5 6.5 0 0 1 13 0V15' fill='none' stroke='%23252a4a' stroke-width='8.5' stroke-linecap='round'/%3E%3Cpath d='M8.5 15V10.5a6.5 6.5 0 0 1 13 0V15' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round'/%3E%3Crect x='2.5' y='13' width='25' height='19' rx='5' fill='%23fff' stroke='%23252a4a' stroke-width='3.4'/%3E%3Cpath d='M15 19.5v5' stroke='%23252a4a' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 0 rgba(37,42,74,.35))}
 .newrec{font-family:var(--display);color:var(--accent);font-size:22px;margin:0}
 .next{display:flex;align-items:center;gap:10px;border:2px solid var(--ink);border-radius:12px;padding:8px;background:#fff8e6}
 .next canvas{width:64px;height:40px;flex:none}
@@ -396,7 +398,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
 #chars.sb .chr.sel,#chars.sb .card button.ofit.sel{background:#fff4c2;border-color:#e0a000;box-shadow:0 0 0 3px #ffd84a,0 3px 0 var(--nv)}
 #chars.sb .chr.view,#chars.sb .card button.ofit.view{outline:3px solid #2f86e6;outline-offset:1px}
 #chars.sb .card button.ofit{color:var(--nv);text-shadow:none}
-#chars.sb .card button.ofit.lock{background:#e4e7f2;color:#5a6080}
+#chars.sb .card button.ofit.lock{background:#bcc3dc;color:#3d4466} /* v1.85 12/04 대표 「그렇게 바꿔」: 잠긴 칸은 배경을 더 어둡게(가진 의상=흰 칸과 바로 구분, 탕탕특공대 참고) */
 #chars.sb .chr b{color:var(--nv)}
 #chars.sb .card .chr button{background:linear-gradient(#7ee35a,#36b52a);font-size:14px}
 #chars.sb .card .chr button.ghost{background:linear-gradient(#ffffff,#d6e4fb)}
@@ -449,7 +451,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
       <li>동전으로 <b>새 비행기</b>를 사요</li>
     </ul></details>
     <p class="hintc" id="mAvg"></p>
-    <p class="hintc">v1.84 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
+    <p class="hintc">v1.85 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
   </div>
 </div>
 
@@ -4103,7 +4105,7 @@ function charThumb(i){if(THUMB[i])return THUMB[i];
 /* v1.84 대표 「기본 캐릭터들 모자 다 벗겨, 모자도 아이템으로 사야」: 기본(0번)=모자 없는 모습(00_nohat), 비행모자(예전 기본 그림 00_basic)는 맨 끝에 ★50 의상 — 0번 자리는 그대로라 저장된 번호가 안 밀림 */
 const OUTFITS=[{name:'기본',dir:'00_nohat',open:1},{name:'가죽 항공 점퍼',dir:'01_leather',star:150},{name:'기장 제복',dir:'02_captain',star:300},{name:'악단 제복',dir:'03_band',star:450},{name:'해군 정복',dir:'04_navy',star:600},
   {name:'비밀 의상',dir:'05_secret_coat',secret:1},{name:'왕',dir:'06_king',ev:'한글날'},{name:'교복',dir:'07_school',star:150},{name:'한복',dir:'08_hanbok',ev:'명절'},{name:'축구 (홈)',dir:'09_soccer_home',ev:'월드컵'},{name:'축구 (원정)',dir:'09b_soccer_away',ev:'월드컵'},
-  {name:'국군',dir:'10_soldier',ev:'국군의 날'},{name:'광복절 만세',dir:'11_independence',ev:'광복절'},{name:'비행모자',dir:'00_basic',star:50}]; // v0.35: 상시 옷 별 값(★), ev=기념일 이벤트 한정(색깔 별, 다음 단계) // 확정 6벌 + 새 의상(가격은 대표님께 여쭤 정함). 비밀 의상(검은 장코트+흰 머리띠)은 목표 달성으로만
+  {name:'국군',dir:'10_soldier',ev:'국군의 날'},{name:'광복절 만세',dir:'11_independence',ev:'광복절'}]; /* v1.85 12/04 대표 「비행모자는 그냥 빼자」 → 맨 끝 ★50 비행모자 의상 뺌(입고 있던 사람은 아래 줄에서 기본으로 돌아감) */ // v0.35: 상시 옷 별 값(★), ev=기념일 이벤트 한정(색깔 별, 다음 단계) // 확정 6벌 + 새 의상(가격은 대표님께 여쭤 정함). 비밀 의상(검은 장코트+흰 머리띠)은 목표 달성으로만
 /* v1.84 대표 「의상을 너무 빨리 얻는 거 아니야」→ 2번: 의상 별 값 올림(가죽·교복 150, 기장 300, 악단 450, 해군 600 = 다 모으는 데 약 한 달) */const ACC_STAR=50;const ACC_NAME=['물고기','큐피드 활','천사 날개','비치볼','연잎','대나무','조개','지도','단풍잎','달걀 껍데기','뼈다귀','해바라기씨','곶감','여우 구슬']; /* v1.61 대표 「오케이」 */ // CHARS 순서
 if(!Array.isArray(save.outOwned))save.outOwned=[];if(!Array.isArray(save.accOwned))save.accOwned=[];
 const outOwned=i=>!!(OUTFITS[i]&&(OUTFITS[i].open||save.outOwned.includes(i)));
@@ -4124,7 +4126,7 @@ function img(src,cls,box){const im=new Image();im.alt='';im.decoding='async';if(
   if(box){const k=box/PIC_MAX,fit=()=>{if(im.naturalHeight)im.style.height=Math.round(im.naturalHeight*k)+'px';};im.onload=fit;}
   im.src=src;return im;}
 function pic(src,cls,box){const d=document.createElement('div');d.className='pic';d.append(img(src,cls,box));return d;}
-function viewUpd(){const v=VIEW,c=CHARS[v.ch],o=OUTFITS[v.out],sec=false,iv=$('cvImg');
+function viewUpd(){const v=VIEW,c=CHARS[v.ch],o=OUTFITS[v.out],sec=!!(o.secret&&!outOwned(v.out)),iv=$('cvImg'); /* v1.85 12/04 대표 「비밀의상은 실루엣만 나오게」: 잠긴 비밀 의상은 미리보기도 검은 실루엣 */
   const ac=$('cvAcc'),S=170/PIC_MAX,ap=ACC_POS[ART_FILE[v.ch]]||[110,108,0,98];ac.style.display='none';
   iv.onload=()=>{iv.style.height=Math.round(iv.naturalHeight*S)+'px';};iv.src=artSrc(v.ch,v.out,v.acc,v.back);iv.className=sec?'shadow':'';
   if(v.acc&&v.back){ac.onload=()=>{const h=ap[0]*S,w=ac.naturalWidth*h/ac.naturalHeight;ac.style.height=h+'px';ac.style.width=w+'px';ac.style.left=(62+ap[2]*S-w/2)+'px';ac.style.bottom=(ap[1]*S-h/2)+'px';ac.style.display='block';};ac.src=accSrc(v.ch);if(ac.complete&&ac.naturalWidth)ac.onload();}
@@ -4161,7 +4163,7 @@ function tile(src,name,lock,shadow,eq,onclick){const d=document.createElement('b
   if(eq){const e=document.createElement('span');e.className='eq';e.textContent='입는 중';d.append(e);}
   d.setAttribute('aria-label',name+(lock?' (잠김)':''));d.onclick=onclick;return d;}
 function outfitsFill(){const v=VIEW,L=$('olist');L.innerHTML='';
-  OUTFITS.forEach((o,i)=>{if(BASIC_ONLY(v.ch)&&i)return;const lock=!outOwned(i),sec=false; /* v1.59 대표 「특공대도 보여줘, 실루엣 말고」 */
+  OUTFITS.forEach((o,i)=>{if(BASIC_ONLY(v.ch)&&i)return;const lock=!outOwned(i),sec=!!(o.secret&&lock); /* v1.59 「특공대도 보여줘, 실루엣 말고」 → v1.85 12/04 대표 「비밀의상은 실루엣만 나오게」(잠겨 있을 때만) */
     L.append(tile(artSrc(v.ch,i,0,false),o.name+(lock?(o.star?' ★'+o.star:o.secret?' · 비밀':' · '+o.ev):''),lock,sec,v.ch===save.ch&&i===save.outfit,()=>{SFX.ui();VIEW.out=i;viewUpd();
       $('oMsg').textContent=lock?(o.secret?'비밀 의상이에요. 특별한 목표를 이루면 열려요 🔒':o.ev?'「'+o.name+'」 입혀 보는 중 · 이벤트 기간이 아닙니다 ('+o.ev+' 이벤트 때 열려요)':'「'+o.name+'」 입혀 보는 중 · 별 ★'+o.star+'로 살 수 있어요'):'';}));});
   const A=$('alist');A.innerHTML='';if(NO_ACC(v.ch)){$('oMsg').textContent='';return;}
@@ -4203,4 +4205,4 @@ reset(0,false);menu();requestAnimationFrame(loop);
 </script>
 
 <script>/* 오프라인 파일 등록(출시용에만 들어감) */if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
-<script>/* 새 판 자동 확인(출시용에만 들어감) */(()=>{const CUR='paperflight-1.84';let nv=null;const chk=()=>{if(document.hidden||!('serviceWorker' in navigator))return;fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const CACHE = '([^']+)'/);if(m&&m[1]!==CUR){nv=m[1];navigator.serviceWorker.getRegistration().then(g=>g&&g.update()).catch(()=>{});go();}}).catch(()=>{});};const go=()=>{if(!nv)return;let tried='';try{tried=sessionStorage.getItem('pfUpd')||'';}catch(e){}if(tried===nv)return;if(!window.pfMenu||!window.pfMenu()){setTimeout(go,4000);return;}try{sessionStorage.setItem('pfUpd',nv);}catch(e){}location.reload();};document.addEventListener('visibilitychange',chk);addEventListener('pageshow',chk);setInterval(chk,180000);setTimeout(chk,5000);})();</script>
+<script>/* 새 판 자동 확인(출시용에만 들어감) */(()=>{const CUR='paperflight-1.85';let nv=null;const chk=()=>{if(document.hidden||!('serviceWorker' in navigator))return;fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const CACHE = '([^']+)'/);if(m&&m[1]!==CUR){nv=m[1];navigator.serviceWorker.getRegistration().then(g=>g&&g.update()).catch(()=>{});go();}}).catch(()=>{});};const go=()=>{if(!nv)return;let tried='';try{tried=sessionStorage.getItem('pfUpd')||'';}catch(e){}if(tried===nv)return;if(!window.pfMenu||!window.pfMenu()){setTimeout(go,4000);return;}try{sessionStorage.setItem('pfUpd',nv);}catch(e){}location.reload();};document.addEventListener('visibilitychange',chk);addEventListener('pageshow',chk);setInterval(chk,180000);setTimeout(chk,5000);})();</script>
