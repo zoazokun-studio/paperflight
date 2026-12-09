@@ -458,7 +458,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
       <li>동전으로 <b>새 비행기</b>를 사요</li>
     </ul></details>
     <p class="hintc" id="mAvg"></p>
-    <p class="hintc">v1.90 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
+    <p class="hintc">v1.91 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
   </div>
 </div>
 
@@ -1440,11 +1440,11 @@ function gsStand(par,n,h,x,y,z,flip){const g=paper(par,'gs/'+n,h,x,y,z,{flip,L:5
 /* v0.88 대표 「놀이터 장애물이 너무 작아, 날면서 재밌게 피할 게 없어」: 놀이기구를 크고 높게(위로 넘기 어렵게) + 사이 빠져나가기·지그재그 묶음 추가 */
 /* v1.67 대표 「정글짐 사이나 동그라미(아치) 있는 데도 지나갈 수 있게」: 큰 놀이기구는 한 덩어리 대신 막대·기둥별로 부딪힘. 그림 기준 [u0,u1,v0,v1](u 왼→오, v 아래→위), 화면 왼쪽 = +x */
 const PG_BOX={'pg/gym':[[0,1,0,.14],[.03,.07,.14,.31],[.33,.38,.14,.31],[.62,.66,.14,.31],[.94,.98,.14,.31],[0,1,.31,.44],[.15,.19,.44,.61],[.54,.59,.44,.61],[.84,.88,.44,.61],[.14,.89,.61,.69],[.34,.38,.69,.86],[.69,.73,.69,.86],[.33,.74,.86,1]],
-  'pg/slide':[[0,.40,0,.55],[.36,.50,0,.72],[.74,.88,.38,.72],[.50,.76,0,.385],[.76,1,0,.25],[.50,.74,.575,.72],[.29,.92,.70,1]]};
+  'pg/slide':[[0,.40,0,.55],[.36,.46,0,.72],[.78,.88,.38,.72],[.50,.76,0,.37],[.76,1,0,.25],[.50,.74,.63,.72],[.29,.92,.70,1]]}; /* 12/09 대표 「미끄럼틀 구멍에 들어가려는데 자꾸 죽어, 구멍 더 키워야」: 구멍 부딪힘을 가이드 미끄럼틀만큼 넓힘(좌우 여유 약 1.1→2.1m, 위아래 2.0→3.1m, 아래는 미끄럼틀 윗면에 맞춤) */
 function pgBoxes(o,n,x0,z,h,hz,msg){const w=h*ASZ[n][0]/ASZ[n][1];for(const[u0,u1,v0,v1]of PG_BOX[n])hb(o,x0+(.5-(u0+u1)/2)*w,h*(v0+v1)/2,z,(u1-u0)/2*w,(v1-v0)/2*h,hz,msg);}
 /* v1.67 대표 「그 사이로 좀 지나갔으면」: 빈 틈(정글짐 칸·아치·그네 사이)에 코인 줄을 넣어 지나가 보게 */
 function gapCoins(x,y,z){for(let k=-1;k<=1;k++)coin(x,y,z+k*2.2);}
-function bSlide(z){const o=obs('미끄럼틀'),x0=(Math.random()<.5?-1:1)*rnd(3,4.5),h=11.5; /* 12/03 대표 「놀이터 더 쉽게」: 미끄럼틀을 길 한쪽으로 비켜 세워 옆길을 넓힘 */paper(o.m,'pg/slide',h,x0,0,z,{L:6,th:.7});pgBoxes(o,'pg/slide',x0,z,h,.5);} /* v1.67 대표 「동그라미 조금 더 크게, 동전은 나열할 필요 없어」: 미끄럼틀 9.5→11.5(아치 구멍 1.1→1.4m) + 구멍 부딪힘 넉넉히, 아치 코인 줄 뺌 */
+function bSlide(z){const o=obs('미끄럼틀'),x0=(Math.random()<.5?-1:1)*rnd(3,4.5),h=12.5; /* 12/09 11.5→12.5(구멍 그림도 조금 크게) */ /* 12/03 대표 「놀이터 더 쉽게」: 미끄럼틀을 길 한쪽으로 비켜 세워 옆길을 넓힘 */paper(o.m,'pg/slide',h,x0,0,z,{L:6,th:.7});pgBoxes(o,'pg/slide',x0,z,h,.5);} /* v1.67 대표 「동그라미 조금 더 크게, 동전은 나열할 필요 없어」: 미끄럼틀 9.5→11.5(아치 구멍 1.1→1.4m) + 구멍 부딪힘 넉넉히, 아치 코인 줄 뺌 */
 function bSwing(z){const o=obs('그네'),x0=rnd(-2.5,2.5),h=8,g=paper(o.m,'pg/swing',h,x0,0,z,{L:6,th:.6}),w=g.userData.w;
   for(const s of[-1,1])hb(o,x0+s*w*.43,h/2,z,.35,h/2,.5,'그네 기둥');hb(o,x0,h*.9,z,w*.47,.35,.4,'그네 기둥');
   for(const s of[-1,1])hb(o,x0+s*w*.16,h*.22,z,w*.1,h*.1,.4,'그네');gapCoins(x0,h*.55,z);
@@ -4573,4 +4573,4 @@ reset(0,false);menu();requestAnimationFrame(loop);
 </script>
 
 <script>/* 오프라인 파일 등록(출시용에만 들어감) */if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
-<script>/* 새 판 자동 확인(출시용에만 들어감) */(()=>{const CUR='paperflight-1.90';let nv=null;const chk=()=>{if(document.hidden||!('serviceWorker' in navigator))return;fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const CACHE = '([^']+)'/);if(m&&m[1]!==CUR){nv=m[1];navigator.serviceWorker.getRegistration().then(g=>g&&g.update()).catch(()=>{});go();}}).catch(()=>{});};const go=()=>{if(!nv)return;let tried='';try{tried=sessionStorage.getItem('pfUpd')||'';}catch(e){}if(tried===nv)return;if(!window.pfMenu||!window.pfMenu()){setTimeout(go,4000);return;}try{sessionStorage.setItem('pfUpd',nv);}catch(e){}location.reload();};document.addEventListener('visibilitychange',chk);addEventListener('pageshow',chk);setInterval(chk,180000);setTimeout(chk,5000);})();</script>
+<script>/* 새 판 자동 확인(출시용에만 들어감) */(()=>{const CUR='paperflight-1.91';let nv=null;const chk=()=>{if(document.hidden||!('serviceWorker' in navigator))return;fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const CACHE = '([^']+)'/);if(m&&m[1]!==CUR){nv=m[1];navigator.serviceWorker.getRegistration().then(g=>g&&g.update()).catch(()=>{});go();}}).catch(()=>{});};const go=()=>{if(!nv)return;let tried='';try{tried=sessionStorage.getItem('pfUpd')||'';}catch(e){}if(tried===nv)return;if(!window.pfMenu||!window.pfMenu()){setTimeout(go,4000);return;}try{sessionStorage.setItem('pfUpd',nv);}catch(e){}location.reload();};document.addEventListener('visibilitychange',chk);addEventListener('pageshow',chk);setInterval(chk,180000);setTimeout(chk,5000);})();</script>
