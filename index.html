@@ -363,6 +363,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
   box-shadow:inset 0 4px 0 rgba(255,255,255,.45),inset 0 -6px 0 rgba(0,0,0,.2),0 5px 0 var(--nv);transition:transform .08s}
 .sb .card button:active{transform:translateY(4px);box-shadow:inset 0 4px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.2),0 1px 0 var(--nv)}
 .sb .card button.ghost{background:linear-gradient(#ffffff,#d6e4fb);color:var(--nv);text-shadow:0 1px 0 #fff}
+.sb .card button.red{background:linear-gradient(#ff8c7c,#e5372a);color:#fff;text-shadow:0 2px 0 #8c1d14} /* 12/10 대표 「게임 종료 버튼, 처음으로 밑에 빨간 버튼」 */
 .sb .card button.gold{background:linear-gradient(#ffe57a,#ffbf1f);color:var(--nv);text-shadow:0 1px 0 #fff6c8}
 .sb .card button.small{box-shadow:inset 0 3px 0 rgba(255,255,255,.6),inset 0 -4px 0 rgba(0,0,0,.14),0 3px 0 var(--nv)}
 .sb .card button:disabled{background:#c3c8dc;color:#5a6080;text-shadow:none}
@@ -458,7 +459,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
       <li>동전으로 <b>새 비행기</b>를 사요</li>
     </ul></details>
     <p class="hintc" id="mAvg"></p>
-    <p class="hintc">v1.91 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
+    <p class="hintc">v1.92 · PC는 마우스 끌기 또는 방향키, 스페이스=부스터, A·D=대시 · 폰은 아래 버튼=기술(4번 비행기부터)</p>
   </div>
 </div>
 
@@ -542,6 +543,7 @@ h2.sec{font-size:18px;margin:2px 0 0}
     <button id="bAgain" type="button">한 판 더</button>
     <div class="crow" id="contRow" hidden><button id="cPrev" class="carr" type="button" aria-label="이전 맵">◀</button><button id="bCont2" class="gold" type="button"></button><button id="cNext" class="carr" type="button" aria-label="다음 맵">▶</button></div>
     <button id="bMenu" class="ghost" type="button">처음으로</button>
+    <button id="bQuit" class="red" type="button">게임 종료</button><p class="sub" id="oQuit" hidden>휴대폰 뒤로 가기 버튼을 누르면 게임이 꺼져요</p>
   </div>
 </div>
 
@@ -1439,9 +1441,11 @@ function gsStand(par,n,h,x,y,z,flip){const g=paper(par,'gs/'+n,h,x,y,z,{flip,L:5
 // ---------- 1 놀이터 ----------
 /* v0.88 대표 「놀이터 장애물이 너무 작아, 날면서 재밌게 피할 게 없어」: 놀이기구를 크고 높게(위로 넘기 어렵게) + 사이 빠져나가기·지그재그 묶음 추가 */
 /* v1.67 대표 「정글짐 사이나 동그라미(아치) 있는 데도 지나갈 수 있게」: 큰 놀이기구는 한 덩어리 대신 막대·기둥별로 부딪힘. 그림 기준 [u0,u1,v0,v1](u 왼→오, v 아래→위), 화면 왼쪽 = +x */
-const PG_BOX={'pg/gym':[[0,1,0,.14],[.03,.07,.14,.31],[.33,.38,.14,.31],[.62,.66,.14,.31],[.94,.98,.14,.31],[0,1,.31,.44],[.15,.19,.44,.61],[.54,.59,.44,.61],[.84,.88,.44,.61],[.14,.89,.61,.69],[.34,.38,.69,.86],[.69,.73,.69,.86],[.33,.74,.86,1]],
+const PG_BOX={'pg/gym':[[0,1,0,.13],[0,1,.33,.41],[.14,.89,.59,.69],[.33,.75,.88,1],[.005,.065,.13,.33],[.155,.20,.13,.33],[.32,.385,.13,.33],[.53,.73,.13,.33],[.84,.895,.13,.33],[.935,.98,.13,.33],[.155,.20,.41,.59],[.33,.385,.41,.59],[.545,.59,.41,.59],[.685,.735,.41,.59],[.835,.875,.41,.59],[.345,.385,.69,.88],[.525,.575,.69,.88],[.69,.725,.69,.88]],
   'pg/slide':[[0,.40,0,.55],[.36,.46,0,.72],[.78,.88,.38,.72],[.50,.76,0,.37],[.76,1,0,.25],[.50,.74,.63,.72],[.29,.92,.70,1]]}; /* 12/09 대표 「미끄럼틀 구멍에 들어가려는데 자꾸 죽어, 구멍 더 키워야」: 구멍 부딪힘을 가이드 미끄럼틀만큼 넓힘(좌우 여유 약 1.1→2.1m, 위아래 2.0→3.1m, 아래는 미끄럼틀 윗면에 맞춤) */
-function pgBoxes(o,n,x0,z,h,hz,msg){const w=h*ASZ[n][0]/ASZ[n][1];for(const[u0,u1,v0,v1]of PG_BOX[n])hb(o,x0+(.5-(u0+u1)/2)*w,h*(v0+v1)/2,z,(u1-u0)/2*w,(v1-v0)/2*h,hz,msg);}
+function pgBoxes(o,n,x0,z,h,hz,msg){const w=h*ASZ[n][0]/ASZ[n][1];for(const[u0,u1,v0,v1]of PG_BOX[n])hb(o,x0+(.5-(u0+u1)/2)*w,h*(v0+v1)/2,z,(u1-u0)/2*w,(v1-v0)/2*h,hz,msg).sl=GYM_SL[n];}
+/* 12/10 대표 「정글짐 각 구멍마다 통과되게, 구멍 옆 기둥은 제외」: 부딪힘 칸을 그림 속 기둥·막대 하나하나에 맞추고(PG_BOX·G_BOX 같음), 정글짐 칸에서는 비행기 좌우 부딪힘 폭을 절반으로(날개 끝은 기둥에 살짝 겹쳐도 됨) → 보이는 칸 10개 모두 통과 */
+const GYM_SL={'pg/gym':.5};
 /* v1.67 대표 「그 사이로 좀 지나갔으면」: 빈 틈(정글짐 칸·아치·그네 사이)에 코인 줄을 넣어 지나가 보게 */
 function gapCoins(x,y,z){for(let k=-1;k<=1;k++)coin(x,y,z+k*2.2);}
 function bSlide(z){const o=obs('미끄럼틀'),x0=(Math.random()<.5?-1:1)*rnd(3,4.5),h=12.5; /* 12/09 11.5→12.5(구멍 그림도 조금 크게) */ /* 12/03 대표 「놀이터 더 쉽게」: 미끄럼틀을 길 한쪽으로 비켜 세워 옆길을 넓힘 */paper(o.m,'pg/slide',h,x0,0,z,{L:6,th:.7});pgBoxes(o,'pg/slide',x0,z,h,.5);} /* v1.67 대표 「동그라미 조금 더 크게, 동전은 나열할 필요 없어」: 미끄럼틀 9.5→11.5(아치 구멍 1.1→1.4m) + 구멍 부딪힘 넉넉히, 아치 코인 줄 뺌 */
@@ -1449,8 +1453,8 @@ function bSwing(z){const o=obs('그네'),x0=rnd(-2.5,2.5),h=8,g=paper(o.m,'pg/sw
   for(const s of[-1,1])hb(o,x0+s*w*.43,h/2,z,.35,h/2,.5,'그네 기둥');hb(o,x0,h*.9,z,w*.47,.35,.4,'그네 기둥');
   for(const s of[-1,1])hb(o,x0+s*w*.16,h*.22,z,w*.1,h*.1,.4,'그네');gapCoins(x0,h*.55,z);
   const ph=rnd(0,6);o.stat=1;o.upd=t=>{g.userData.pv.rotation.x=Math.sin(t*1.8+ph)*.04;};}
-function bGym(z){const o=obs('정글짐'),x0=(Math.random()<.5?-1:1)*rnd(3.2,4.4), /* 12/03 대표 「놀이터 더 쉽게」: 2.2~3.8 → 3.2~4.4 */h=rnd(10,11); /* v1.67 대표 「정글짐도 너무 어려워, 넓혀줘」: 7.6~8.8 → 10~11(칸 1.2→1.6m) */paper(o.m,'pg/gym',h,x0,0,z,{L:6,th:.7});pgBoxes(o,'pg/gym',x0,z,h,.6);
-  const W=pick([[.5,.225],[.195,.225],[.8,.225],[.365,.525],[.715,.525],[.535,.775]]),w=h*ASZ['pg/gym'][0]/ASZ['pg/gym'][1];gapCoins(x0+(.5-W[0])*w,h*W[1],z);} /* 정글짐 칸 중 하나에 코인 */
+function bGym(z){const o=obs('정글짐'),x0=(Math.random()<.5?-1:1)*rnd(3.2,4.4), /* 12/03 대표 「놀이터 더 쉽게」: 2.2~3.8 → 3.2~4.4 */h=rnd(10,10.5); /* 12/10 맨 위 칸이 너무 높지 않게 10~11 → 10~10.5 */ /* v1.67 대표 「정글짐도 너무 어려워, 넓혀줘」: 7.6~8.8 → 10~11(칸 1.2→1.6m) */paper(o.m,'pg/gym',h,x0,0,z,{L:6,th:.7});pgBoxes(o,'pg/gym',x0,z,h,.6);
+  const W=pick([[.11,.23],[.26,.23],[.46,.23],[.785,.23],[.265,.5],[.465,.5],[.637,.5],[.785,.5],[.455,.785],[.632,.785]]) /* 12/10 새 칸 10개 가운데 */,w=h*ASZ['pg/gym'][0]/ASZ['pg/gym'][1];gapCoins(x0+(.5-W[0])*w,h*W[1],z);} /* 정글짐 칸 중 하나에 코인 */
 function bSeesaw(z){const o=obs('시소'),x0=rnd(-2.5,2.5),h=5,g=paper(o.m,'pg/seesaw',h,x0,0,z,{L:5,th:.5}),w=g.userData.w,ph=rnd(0,6),sp=rnd(1.6,2.3);
   const b=hb(o,x0,h*.5,z,w*.46,h*.32,.5);hb(o,x0,h*.25,z,w*.12,h*.25,.5);
   o.stat=1;o.upd=t=>{const a=.3*Math.sin(t*sp+ph);g.userData.pv.rotation.z=a;b.y=h*.5+Math.abs(a)*w*.25;};o.upd(0);} /* v0.90 크게 오르내림(타이밍) */
@@ -4036,8 +4040,8 @@ function update(dt,ts){
     if(P.z>o.zMax+HZ+.3){o.done=true;if(o.nearF&&!o.hitF)nearMiss();continue;}
     if(P.z<o.zMin-HZ-.3)continue;
     let r=0,msg='';
-    for(const b of o.boxes){const dz=Math.abs(P.z-b.z)-b.hz;if(dz>=HZ)continue;const dx=Math.abs(P.x-b.x)-b.hx,dy=Math.abs(P.y-b.y)-b.hy;
-      if(dx<HX&&dy<HY){r=2;msg=b.msg;break;}if(!b.nn&&dx<HX+NEAR&&dy<HY+NEAR)r=1;}
+    for(const b of o.boxes){const dz=Math.abs(P.z-b.z)-b.hz;if(dz>=HZ)continue;const dx=Math.abs(P.x-b.x)-b.hx,dy=Math.abs(P.y-b.y)-b.hy,hx=HX*(b.sl||1);
+      if(dx<hx&&dy<HY){r=2;msg=b.msg;break;}if(!b.nn&&dx<hx+NEAR&&dy<HY+NEAR)r=1;}
     if(r<2)for(const q of o.sph){const ex=P.x-q.x,ey=P.y-q.y,ez=P.z-q.z;
       if(Math.hypot(ex/(q.r+HX),ey/(q.r+HY),ez/(q.r+HZ))<1){r=2;msg=q.msg;break;}
       if(Math.hypot(ex/(q.r+HX+NEAR),ey/(q.r+HY+NEAR),ez/(q.r+HZ))<1)r=Math.max(r,1);}
@@ -4124,8 +4128,8 @@ function gRing(x,y,z,r){const g=new THREE.Group();g.position.set(x,y,z-.6);scene
     dispose:()=>{geo.dispose();bgeo.dispose();bmat.dispose();ds.forEach(m=>m.material.dispose());}});}
 /* v1.75 대표 「구멍·칸 지나갈 때마다 아슬아슬이 떠, 조금 더 넓어야」: 가이드 미끄럼틀·정글짐은 구멍·칸 둘레 부딪힘을 넓히고 아슬아슬 판정 끔 */
 const G_BOX={'pg/slide':[[0,.40,0,.55],[.36,.46,0,.72],[.78,.88,.38,.72],[.50,.76,0,.33],[.76,1,0,.25],[.50,.74,.63,.72],[.29,.92,.70,1]],
- 'pg/gym':[[0,1,0,.14],[.03,.07,.14,.31],[.33,.38,.14,.31],[.62,.66,.14,.31],[.94,.98,.14,.31],[0,1,.31,.40],[.15,.19,.44,.61],[.57,.59,.44,.61],[.84,.88,.44,.61],[.14,.89,.65,.69],[.34,.38,.69,.86],[.69,.73,.69,.86],[.33,.74,.86,1]]};
-function gBoxes(o,n,x0,z,h,hz){const w=h*ASZ[n][0]/ASZ[n][1];for(const[u0,u1,v0,v1]of G_BOX[n])hb(o,x0+(.5-(u0+u1)/2)*w,h*(v0+v1)/2,z,(u1-u0)/2*w,(v1-v0)/2*h,hz);o.noNear=1;}
+ 'pg/gym':[[0,1,0,.13],[0,1,.33,.41],[.14,.89,.59,.69],[.33,.75,.88,1],[.005,.065,.13,.33],[.155,.20,.13,.33],[.32,.385,.13,.33],[.53,.73,.13,.33],[.84,.895,.13,.33],[.935,.98,.13,.33],[.155,.20,.41,.59],[.33,.385,.41,.59],[.545,.59,.41,.59],[.685,.735,.41,.59],[.835,.875,.41,.59],[.345,.385,.69,.88],[.525,.575,.69,.88],[.69,.725,.69,.88]]};
+function gBoxes(o,n,x0,z,h,hz){const w=h*ASZ[n][0]/ASZ[n][1];for(const[u0,u1,v0,v1]of G_BOX[n])hb(o,x0+(.5-(u0+u1)/2)*w,h*(v0+v1)/2,z,(u1-u0)/2*w,(v1-v0)/2*h,hz).sl=GYM_SL[n];o.noNear=1;}
 function guideBuild(z0){const line=(x,y,z,n=6)=>{for(let i=0;i<n;i++)coin(x,y,z+i*2.2);};
   line(0,4.6,z0+22);
   windSpot(z0+52,0,4,2.1,16);for(let i=0;i<4;i++)coin(0,4,z0+54+i*3.5);
@@ -4301,7 +4305,7 @@ let hangarRet=null;
 function fillCur(id,home){const box=$(id),k=save.sel,c=CRAFTS[k];box.innerHTML='';box.style.cursor='pointer';
   box.onclick=()=>{audioInit();SFX.ui();hangarRet=home?null:'over';hangarOpen();};
   const info=document.createElement('div');info.className='info';info.innerHTML='<span class="lbl"></span><b></b><span class="txt"></span>';
-  info.querySelector('.lbl').textContent=(home?'지금 타는 비행기':'이번에 탄 비행기')+' · 창고 ›'; /* 12/08 대표 「첫 화면도 다음 비행기 말고 지금 타고 있는 비행기로」 */info.querySelector('b').textContent=c.name;
+  {const L=info.querySelector('.lbl');L.textContent=home?'지금 타는 비행기 · 창고 ›':'';L.hidden=!home;} /* 12/10 대표 「이번에 탄 비행기 - 창고 이 글자 없어도 될 거 같아」: 게임 끝 화면에서는 이 줄을 뺌(첫 화면은 그대로) */ /* 12/08 대표 「첫 화면도 다음 비행기 말고 지금 타고 있는 비행기로」 */info.querySelector('b').textContent=(home?'':'현재 : ')+c.name; /* 12/10 대표 「현재 : 라도 써줘 타고 있는 비행기 이름 앞에」(게임 끝 화면) */
   const ni=nextCraft();info.querySelector('.txt').textContent=ni===null?'비행기를 다 모았어요! 🎉':(save.coins>=CRAFTS[ni].cost?'다음 비행기 「'+CRAFTS[ni].name+'」 지금 살 수 있어요!':'다음 비행기까지 🪙 '+(CRAFTS[ni].cost-save.coins)+'개');
   box.append(iconEl(k),info);}
 function fillShop(id,msg){const box=$(id),i=nextCraft();box.innerHTML='';
@@ -4348,7 +4352,7 @@ function end(){if(state!=='crash')return;state='over';if($('bub'))$('bub').style
   const left=stStart(P.stage+1)-dist,nx=CRAFTS.find((c,i)=>!save.owned.includes(i));
   {const b=$('bAgain');b.textContent='다시 다시!';const sm=document.createElement('small');sm.textContent=stageName(P.stage);b.append(sm);} /* 12/08 대표 「다시 다시! 스테이지 숫자 말고 이름으로, 맵 이름은 글자 좀 작게」 */$('oNext').textContent='다음 스테이지까지 '+left+'m'+(P.comboMax>=5?' · 최고 콤보 '+P.comboMax:'');
   {const g=$('oGap'),gap=save.best-dist;g.hidden=rec||!(save.best>0);if(!g.hidden)g.textContent=gap<=150?'최고 기록까지 딱 '+gap+'m! 조금만 더!':'최고 기록까지 '+gap+'m';} /* v0.97 대표 선택 「아깝다 화면 + 바로 한 판 더」 */fillCur('oShop');contN=Math.min(STAGES.length,save.maxSt||1);contBtn($('bCont2'));
-  setTimeout(()=>{if(state==='over')show('over')},250);}
+  setTimeout(()=>{if(state==='over'){$('oQuit').hidden=true;show('over');}},250);}
 function icon(ctx,i){if(i>7)i=OI[CRAFTS[i].kind];else if(i>3)i=0;ctx.save();ctx.translate(32,20);ctx.lineJoin='round';ctx.lineWidth=2;ctx.strokeStyle='#2c2a33';
   const P2=(pts,f)=>{ctx.fillStyle=f;ctx.beginPath();pts.forEach((p,k)=>k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();ctx.stroke();};
   if(i<=3){const pc=['#fffaf0','#fff0cf','#fffcf5','#fffaf0'][i];P2([[20,0],[-16,-12],[-10,0]],pc);P2([[20,0],[-16,8],[-10,0]],'#e8dfcf');
@@ -4421,7 +4425,7 @@ function hangarOpen(){$('acd').hidden=true;state='hangar';$('gCoins').textConten
 let DEV_ALLP=false;if(!DEV_ALLP&&!save.owned.includes(save.sel))save.sel=0;
 $('bPlay').onclick=()=>{audioInit();if(pickN===1&&!save.tutDone&&!save.guideDone)guideStart();else mapGo();};$('bTut').onclick=()=>{audioInit();guideStart();};$('gSkip').onclick=e=>{e.stopPropagation();guideFin();start(0);}; /* v1.75 처음이면 가이드부터 */$('mPrev').onclick=e=>{e.stopPropagation();audioInit();SFX.ui();mapPick(pickN-1);};$('mNext').onclick=e=>{e.stopPropagation();audioInit();SFX.ui();mapPick(pickN+1);};{let sx=null;const m=$('mMap');m.style.cursor='pointer';m.addEventListener('pointerdown',e=>{sx=e.clientX;});let sw=false;m.addEventListener('pointerup',e=>{if(sx===null||e.target.closest('.mar'))return;const dx=e.clientX-sx;sx=null;sw=Math.abs(dx)>30;if(sw){audioInit();SFX.ui();mapPick(pickN+(dx<0?1:-1));}});m.addEventListener('click',e=>{if(e.target.closest('.mar'))return;if(sw){sw=false;return;}audioInit();SFX.ui();mapSelOpen();});} /* 12/08 대표 「포스터 누르면 스테이지가 쫙 나와야 하는데 안 나와」: 폰에선 손 뗄 때 바로 열면 뒤따라오는 클릭이 방금 연 창 바깥을 눌러 바로 닫혀 버렸음 → 클릭으로 열고, 연 직후 0.4초는 바깥 눌러도 안 닫힘 */document.querySelectorAll('#ctabs button').forEach((b,k)=>b.onclick=()=>{audioInit();SFX.ui();cTabSet(k);});cTabSet(0);$('mapSelX').onclick=()=>{SFX.ui();$('mapSel').hidden=true;};$('mapSel').onclick=e=>{if(e.target.id==='mapSel'&&performance.now()-(window.__msT||0)>400)$('mapSel').hidden=true;};
 const again=()=>{let n=Math.min(save.pickSt||1,Math.max(FREE_ST,save.maxSt||1));if(n>1&&save.coins<contCost(n))n=1;mapPick(n);mapGo();};$('bAgain').onclick=again;addEventListener('keydown',e=>{if(state==='over'&&(e.code==='Enter'||e.code==='Space')){e.preventDefault();again();}}); /* 12/08 한 판 더 = 죽었던 스테이지부터(나라 맵은 코인 모자라면 1단계) */$('bCont').onclick=startCont;$('bCont2').onclick=()=>{const n=contN,cost=n>1?contCost(n):0;if(n<1||save.coins<cost)return;if(cost){save.coins-=cost;store();}start(n-1);};$('cPrev').onclick=()=>{audioInit();SFX.ui();contN=Math.max(1,contN-1);contBtn($('bCont2'));};$('cNext').onclick=()=>{audioInit();SFX.ui();contN++;contBtn($('bCont2'));};
-pauseInit();document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play'&&!PAUSED)pauseSet(true);}); /* 앱을 내리면 자동으로 일시정지 */$('bMenu').onclick=menu;$('bHangar').onclick=()=>{audioInit();SFX.ui();hangarOpen();};$('bBack').onclick=()=>{if(hangarRet==='over'){hangarRet=null;state='over';fillCur('oShop');show('over');}else menu();};$('bGuide').onclick=()=>{audioInit();SFX.ui();guideOpen();};$('bGBack').onclick=menu;
+pauseInit();document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play'&&!PAUSED)pauseSet(true);}); /* 앱을 내리면 자동으로 일시정지 */$('bMenu').onclick=menu;$('bQuit').onclick=()=>{try{SFX.ui();}catch(e){}try{window.close();}catch(e){}setTimeout(()=>{if(!document.hidden)$('oQuit').hidden=false;},400);}; /* 앱(TWA)에서 창 닫기가 막히면 뒤로 가기 안내 */$('bHangar').onclick=()=>{audioInit();SFX.ui();hangarOpen();};$('bBack').onclick=()=>{if(hangarRet==='over'){hangarRet=null;state='over';fillCur('oShop');show('over');}else menu();};$('bGuide').onclick=()=>{audioInit();SFX.ui();guideOpen();};$('bGBack').onclick=menu;
 /* v1.24 기술 버튼 위치: save.btnPos={b:[x,y],d:[x,y]}(화면 비율, 버튼 가운데). 없으면 기본(부스터 오른쪽 아래·대시 왼쪽 아래) */
 function applyBtnPos(){const P2=save.btnPos,b=$('boost'),d=$('dashInfo');
   for(const [el,k] of [[b,'b'],[d,'d']]){if(P2&&P2[k]){el.style.left=(P2[k][0]*100)+'%';el.style.top=(P2[k][1]*100)+'%';el.style.right='auto';el.style.bottom='auto';el.style.translate='-50% -50%';}
@@ -4573,4 +4577,4 @@ reset(0,false);menu();requestAnimationFrame(loop);
 </script>
 
 <script>/* 오프라인 파일 등록(출시용에만 들어감) */if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
-<script>/* 새 판 자동 확인(출시용에만 들어감) */(()=>{const CUR='paperflight-1.91';let nv=null;const chk=()=>{if(document.hidden||!('serviceWorker' in navigator))return;fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const CACHE = '([^']+)'/);if(m&&m[1]!==CUR){nv=m[1];navigator.serviceWorker.getRegistration().then(g=>g&&g.update()).catch(()=>{});go();}}).catch(()=>{});};const go=()=>{if(!nv)return;let tried='';try{tried=sessionStorage.getItem('pfUpd')||'';}catch(e){}if(tried===nv)return;if(!window.pfMenu||!window.pfMenu()){setTimeout(go,4000);return;}try{sessionStorage.setItem('pfUpd',nv);}catch(e){}location.reload();};document.addEventListener('visibilitychange',chk);addEventListener('pageshow',chk);setInterval(chk,180000);setTimeout(chk,5000);})();</script>
+<script>/* 새 판 자동 확인(출시용에만 들어감) */(()=>{const CUR='paperflight-1.92';let nv=null;const chk=()=>{if(document.hidden||!('serviceWorker' in navigator))return;fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const CACHE = '([^']+)'/);if(m&&m[1]!==CUR){nv=m[1];navigator.serviceWorker.getRegistration().then(g=>g&&g.update()).catch(()=>{});go();}}).catch(()=>{});};const go=()=>{if(!nv)return;let tried='';try{tried=sessionStorage.getItem('pfUpd')||'';}catch(e){}if(tried===nv)return;if(!window.pfMenu||!window.pfMenu()){setTimeout(go,4000);return;}try{sessionStorage.setItem('pfUpd',nv);}catch(e){}location.reload();};document.addEventListener('visibilitychange',chk);addEventListener('pageshow',chk);setInterval(chk,180000);setTimeout(chk,5000);})();</script>
